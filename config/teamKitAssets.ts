@@ -1,4 +1,6 @@
+import type { CSSProperties } from 'react';
 import type { SeasonId } from '../types/season';
+import type { SeasonTeam, TeamKitPattern } from '../types/team';
 
 export interface TeamKitAssetPair {
   home?: string;
@@ -199,3 +201,54 @@ export const getMatchTeamKitVariant = (
   teamId: string,
   defaultVariant: TeamKitVariant,
 ): TeamKitVariant => MATCH_TEAM_KIT_VARIANTS[seasonId]?.[matchId]?.[teamId] ?? defaultVariant;
+
+export const getKitSwatchStyle = (
+  primaryColor: string,
+  secondaryColor?: string,
+  pattern: TeamKitPattern = 'solid',
+): CSSProperties => {
+  if (pattern === 'half-and-half' && secondaryColor) {
+    return {
+      backgroundImage: `linear-gradient(90deg, ${primaryColor} 0 50%, ${secondaryColor} 50% 100%)`,
+    };
+  }
+
+  if (pattern === 'vertical-stripes' && secondaryColor) {
+    return {
+      backgroundImage: `linear-gradient(90deg, ${primaryColor} 0 25%, ${secondaryColor} 25% 50%, ${primaryColor} 50% 75%, ${secondaryColor} 75% 100%)`,
+    };
+  }
+
+  if (pattern === 'vertical-pinstripes' && secondaryColor) {
+    return {
+      backgroundImage: `repeating-linear-gradient(90deg, ${primaryColor} 0, ${primaryColor} 11px, ${secondaryColor} 11px, ${secondaryColor} 13px)`,
+    };
+  }
+
+  if (pattern === 'contrast-sleeves' && secondaryColor) {
+    return {
+      backgroundImage: `linear-gradient(90deg, ${secondaryColor} 0 20%, ${primaryColor} 20% 80%, ${secondaryColor} 80% 100%)`,
+    };
+  }
+
+  return { backgroundColor: primaryColor };
+};
+
+// One resolver for both the match dialog's kit image and the match card's colour strip.
+export const getMatchTeamKitPresentation = (
+  team: SeasonTeam,
+  matchId: string,
+  defaultVariant: TeamKitVariant,
+) => {
+  const variant = getMatchTeamKitVariant(team.seasonId, matchId, team.id, defaultVariant);
+  const primaryColor = team.kits?.[variant] ?? team.primaryColor;
+  const secondaryColor = variant === 'home' ? team.kits?.homeSecondary : team.kits?.awaySecondary;
+  const pattern = variant === 'home' ? team.kits?.homePattern : team.kits?.awayPattern;
+
+  return {
+    variant,
+    asset: getTeamKitAssets(team.seasonId, team.id)?.[variant],
+    // Keep a solid base for legacy kits and paint the registered pattern over it.
+    swatchStyle: { backgroundColor: primaryColor, ...getKitSwatchStyle(primaryColor, secondaryColor, pattern) },
+  };
+};

@@ -21,7 +21,7 @@ import MatchDialog from '../components/MatchDialog';
 import TeamRankChart, { type TeamRankPoint } from '../components/TeamRankChart';
 import { isSeasonId } from '../config/seasons';
 import { CURRENT_SEASON_ID } from '../config/siteConfig';
-import { getTeamKitAssets } from '../config/teamKitAssets';
+import { getKitSwatchStyle, getTeamKitAssets } from '../config/teamKitAssets';
 import { SeasonContext } from '../contexts/SeasonContext';
 import {
   CUP_EVENT,
@@ -75,37 +75,6 @@ const formatLeagueName = (leagueId: string): string => {
 const formatStatValue = (value: number | undefined): number | '-' =>
   typeof value === 'number' ? value : '-';
 
-const getKitSwatchStyle = (
-  primaryColor: string,
-  secondaryColor?: string,
-  pattern: TeamKitPattern = 'solid',
-): React.CSSProperties => {
-  if (pattern === 'half-and-half' && secondaryColor) {
-    return {
-      backgroundImage: `linear-gradient(90deg, ${primaryColor} 0 50%, ${secondaryColor} 50% 100%)`,
-    };
-  }
-
-  if (pattern === 'vertical-stripes' && secondaryColor) {
-    return {
-      backgroundImage: `linear-gradient(90deg, ${primaryColor} 0 25%, ${secondaryColor} 25% 50%, ${primaryColor} 50% 75%, ${secondaryColor} 75% 100%)`,
-    };
-  }
-
-  if (pattern === 'vertical-pinstripes' && secondaryColor) {
-    return {
-      backgroundImage: `repeating-linear-gradient(90deg, ${primaryColor} 0, ${primaryColor} 11px, ${secondaryColor} 11px, ${secondaryColor} 13px)`,
-    };
-  }
-
-  if (pattern === 'contrast-sleeves' && secondaryColor) {
-    return {
-      backgroundImage: `linear-gradient(90deg, ${secondaryColor} 0 20%, ${primaryColor} 20% 80%, ${secondaryColor} 80% 100%)`,
-    };
-  }
-
-  return { backgroundColor: primaryColor };
-};
 
 
 // The two Pingtung Wolves images can have different transparent margins.

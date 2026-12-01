@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { CalendarDays, ChevronLeft, ChevronRight, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { getMatchTeamKitVariant } from '../config/teamKitAssets';
+import { getMatchTeamKitPresentation } from '../config/teamKitAssets';
 import { useSeason } from '../hooks/useSeason';
 import { useMatchDialogQuery } from '../hooks/useMatchDialogQuery';
 import { MatchStatus, type Match } from '../types';
@@ -57,10 +57,8 @@ const MatchCard: React.FC<MatchCardProps> = ({ match, teamMap, onOpenMatch }) =>
   const timeString = formatTaipeiTime(match.timestamp);
   const dateString = formatTaipeiMonthDayWeekday(match.timestamp);
   const isFinished = match.status === MatchStatus.FINISHED;
-  const homeKitVariant = getMatchTeamKitVariant(homeTeam.seasonId, match.id, homeTeam.id, 'home');
-  const awayKitVariant = getMatchTeamKitVariant(awayTeam.seasonId, match.id, awayTeam.id, 'away');
-  const homeKitColor = homeTeam.kits?.[homeKitVariant] ?? homeTeam.primaryColor;
-  const awayKitColor = awayTeam.kits?.[awayKitVariant] ?? awayTeam.primaryColor;
+  const homeKit = getMatchTeamKitPresentation(homeTeam, match.id, 'home');
+  const awayKit = getMatchTeamKitPresentation(awayTeam, match.id, 'away');
 
   return (
     <button
@@ -128,8 +126,8 @@ const MatchCard: React.FC<MatchCardProps> = ({ match, teamMap, onOpenMatch }) =>
         </div>
       </div>
       <div className="flex h-1.5 w-full shrink-0" aria-hidden="true">
-        <div className="w-1/2" style={{ backgroundColor: homeKitColor }} />
-        <div className="w-1/2" style={{ backgroundColor: awayKitColor }} />
+        <div className="w-1/2" style={homeKit.swatchStyle} />
+        <div className="w-1/2" style={awayKit.swatchStyle} />
       </div>
     </button>
   );

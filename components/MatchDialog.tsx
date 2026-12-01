@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { CURRENT_SEASON_ID } from '../config/siteConfig';
-import { getMatchTeamKitVariant, getTeamKitAssets } from '../config/teamKitAssets';
+import { getMatchTeamKitPresentation } from '../config/teamKitAssets';
 import { useSeason } from '../hooks/useSeason';
 import { getTeamIdentity } from '../services/entityData';
 import { assetUrl } from '../services/seasonDataJson';
@@ -193,10 +193,8 @@ const MatchDialog: React.FC<MatchDialogProps> = ({
   const awayTeam = seasonData.teamMap[match.awayTeamId];
   if (!homeTeam || !awayTeam) return null;
 
-  const homeKitVariant = getMatchTeamKitVariant(activeSeason.id, match.id, homeTeam.id, 'home');
-  const awayKitVariant = getMatchTeamKitVariant(activeSeason.id, match.id, awayTeam.id, 'away');
-  const homeKitAsset = getTeamKitAssets(activeSeason.id, homeTeam.id)?.[homeKitVariant];
-  const awayKitAsset = getTeamKitAssets(activeSeason.id, awayTeam.id)?.[awayKitVariant];
+  const { variant: homeKitVariant, asset: homeKitAsset } = getMatchTeamKitPresentation(homeTeam, match.id, 'home');
+  const { variant: awayKitVariant, asset: awayKitAsset } = getMatchTeamKitPresentation(awayTeam, match.id, 'away');
 
   const lineup = seasonData.lineups[match.id];
   const homePlayers = lineup?.homePlayerIds

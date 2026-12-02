@@ -1,5 +1,5 @@
 import React from 'react';
-import { FileText, ExternalLink } from 'lucide-react';
+import { FileText, ExternalLink, ChevronDown, ArrowUpRight, MessageCircle } from 'lucide-react';
 import { getSeasonConfig } from '../config/seasons';
 
 const files: {title: string; format: string; description: string; url: string | null}[] = [
@@ -37,56 +37,87 @@ const TransferDocumentsPage: React.FC = () => {
     <div className="min-h-screen bg-white text-brand-black">
       <div className="container mx-auto max-w-5xl px-4 pb-16 pt-10 md:px-8 md:pb-24 md:pt-16">
         <header className="mb-10 md:mb-14">
-          <p className="mb-3 text-xs font-bold tracking-[0.2em] text-brand-blue">D LEAGUE 2026/27</p>
-          <h1 className="font-display text-4xl font-black md:text-6xl">轉會文件</h1>
-          <p className="mt-4 text-sm leading-relaxed text-neutral-600 md:text-base">球員新增、刪除及跨隊轉會申請方式與相關文件。</p>
+          <p className="mb-3 font-display text-xs font-bold uppercase tracking-[0.18em] text-brand-blue md:text-sm">D LEAGUE / 2026–27</p>
+          <h1 className="font-display text-[32px] font-extrabold leading-tight md:text-6xl">轉會文件</h1>
+          <p className="mt-3 text-sm leading-relaxed text-neutral-600 md:text-base">球員新增、刪除及跨隊轉會</p>
         </header>
-        <section aria-labelledby="transfer-window" className="mb-12">
-          <h2 id="transfer-window" className="mb-4 text-xl font-black md:text-2xl">名單異動及轉會期間</h2>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {[{league:'L1 / L2',dates:'2027/01/11 – 01/20',effective:'2027/01/21'},{league:'L3',dates:'2027/02/01 – 02/10',effective:'2027/02/11'}].map(item=>(
-              <div key={item.league} className="rounded-xl border border-neutral-200 bg-neutral-50 p-5 md:p-6">
-                <p className="mb-3 font-display text-xl font-black text-brand-blue">{item.league}</p>
-                <p className="text-xs text-neutral-500">申請期間</p>
-                <p className="mt-1 text-lg font-bold tabular-nums">{item.dates}</p>
-                <p className="mt-4 text-sm text-neutral-600">核准後生效日：<strong className="text-brand-black">{item.effective}</strong></p>
+
+        <section aria-labelledby="transfer-window" className="mb-12 md:mb-16">
+          <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="transfer-window" className="text-xl font-black md:text-2xl">轉會期間</h2>
+            <span className="font-display text-sm font-semibold tabular-nums text-neutral-500">2027</span>
+          </div>
+          <div className="grid grid-cols-2 gap-x-5 border-y border-neutral-200 py-5 md:gap-x-12 md:py-7">
+            {[{league:'L1 / L2',dates:'01.11 – 01.20',effective:'01/21'},{league:'L3',dates:'02.01 – 02.10',effective:'02/11'}].map((item,index)=>(
+              <div key={item.league} className={index===1?'min-w-0 border-l border-neutral-200 pl-4 md:pl-8':'min-w-0'}>
+                <p className="font-display text-lg font-bold text-brand-blue md:text-xl">{item.league}</p>
+                <p className="mt-2 font-display text-[clamp(1.15rem,5.3vw,2rem)] font-bold leading-tight tracking-tight tabular-nums md:text-4xl">{item.dates}</p>
+                <p className="mt-3 text-xs text-neutral-600 md:text-sm">核准後 <strong className="font-bold tabular-nums text-brand-black">{item.effective}</strong> 生效</p>
               </div>
             ))}
           </div>
-          <p className="mt-3 text-sm text-neutral-600">跨級別轉會以轉入球隊所屬級別的轉會期間為準。</p>
+          <p className="mt-3 text-sm leading-relaxed text-neutral-600">跨級別轉會，以<strong className="font-semibold text-brand-black">轉入球隊</strong>所屬級別的轉會期間為準。</p>
         </section>
-        <section aria-labelledby="transfer-process" className="mb-12">
-          <h2 id="transfer-process" className="mb-4 text-xl font-black md:text-2xl">申請方式</h2>
+
+        <section aria-labelledby="transfer-process" className="mb-12 md:mb-16">
+          <h2 id="transfer-process" className="mb-4 text-xl font-black md:text-2xl">你需要辦理什麼？</h2>
           <div className="divide-y divide-neutral-200 border-y border-neutral-200">
-            {procedures.map(([number,title,description])=>(
-              <div key={number} className="flex gap-4 py-5 md:py-6">
-                <span className="font-display text-lg font-black text-brand-blue">{number}</span>
-                <div><h3 className="mb-2 text-lg font-bold">{title}</h3><p className="text-sm leading-relaxed text-neutral-600 md:text-base">{description}</p></div>
-              </div>
+            {procedures.map(([number,title,description],index)=>{
+              const file = index===0 ? files[0] : index===2 ? files[1] : null;
+              return (
+                <article key={number} className="grid gap-3 py-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-6 md:py-6">
+                  <div className="min-w-0">
+                    <h3 className="text-lg font-bold md:text-xl">{title}</h3>
+                    <p className="mt-2 max-w-xl text-sm leading-relaxed text-neutral-600 md:text-base">{description}</p>
+                  </div>
+                  {file ? (
+                    <div className="min-w-0 sm:text-right">
+                      {file.url ? (
+                        <a href={file.url} target="_blank" rel="noopener noreferrer" className="group inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-bold text-brand-blue transition-colors hover:text-brand-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2" aria-label={file.title+'（'+file.format+'，開新視窗）'}>
+                          <FileText size={17} aria-hidden="true" /><span>{file.format} · {file.title}</span><ArrowUpRight size={15} aria-hidden="true" className="shrink-0 transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5 motion-reduce:transition-none" />
+                        </a>
+                      ) : (
+                        <div className="inline-flex min-h-11 items-center gap-2 text-sm text-neutral-600">
+                          <FileText size={17} aria-hidden="true" className="shrink-0" />
+                          <span><span className="font-semibold text-brand-black">{file.format} · {file.title}</span><span className="block text-xs text-neutral-500">尚未開放下載</span></span>
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-neutral-600 sm:justify-end"><MessageCircle size={17} aria-hidden="true" />LINE 通知 · 免填文件</div>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+          <p className="mt-3 text-xs leading-relaxed text-neutral-500 md:text-sm">由領隊私下提交資料給主辦單位，勿公開傳送球員個人資料。</p>
+        </section>
+
+        <section aria-labelledby="transfer-rules" className="mb-10 md:mb-14">
+          <h2 id="transfer-rules" className="mb-5 text-xl font-black md:text-2xl">重要規定</h2>
+          <div className="mb-6 border-l-[3px] border-brand-blue pl-4 md:pl-6">
+            <ul className="space-y-3 text-sm leading-relaxed text-neutral-600 md:text-base">
+              <li><strong className="text-brand-black">12–20 人</strong>：異動後各隊仍須符合登錄人數。</li>
+              <li><strong className="text-brand-black">一人一隊</strong>：不得同時登錄於不同球隊。</li>
+              <li><strong className="text-brand-black">核准後生效</strong>：未核准或尚未生效，不得代表新隊出賽。</li>
+              <li><strong className="text-brand-black">紀律紀錄保留</strong>：紅黃牌、停賽及紀律紀錄不因轉會消除。</li>
+            </ul>
+          </div>
+          <div className="divide-y divide-neutral-200 border-y border-neutral-200">
+            {rules.map(rule=>(
+              <details key={rule.title} className="group">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-sm font-bold transition-colors hover:text-brand-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-blue md:text-base [&::-webkit-details-marker]:hidden">
+                  {rule.title}
+                  <ChevronDown size={19} aria-hidden="true" className="shrink-0 text-neutral-500 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" />
+                </summary>
+                <ul className="list-disc space-y-2 pb-5 pl-5 pr-3 text-sm leading-relaxed text-neutral-600 md:text-base">
+                  {rule.items.map(item=><li key={item}>{item}</li>)}
+                </ul>
+              </details>
             ))}
           </div>
         </section>
-        <section aria-labelledby="transfer-download" className="mb-12">
-          <h2 id="transfer-download" className="mb-4 text-xl font-black md:text-2xl">文件下載</h2>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {files.map(file=>(
-              <div key={file.title} className="flex min-w-0 flex-col rounded-xl border border-neutral-200 p-5">
-                <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-neutral-500"><FileText size={19} aria-hidden="true" />{file.format}</div>
-                <h3 className="font-bold">{file.title}</h3>
-                <p className="mb-4 mt-2 text-sm leading-relaxed text-neutral-600">{file.description}</p>
-                {file.url ? <a href={file.url} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex min-h-11 items-center gap-2 self-start rounded-md bg-brand-blue px-4 text-sm font-bold text-white">開啟文件 <ExternalLink size={15} aria-hidden="true" /></a> : <span className="mt-auto self-start rounded-md bg-neutral-100 px-3 py-2 text-xs font-medium text-neutral-600">尚未開放下載</span>}
-              </div>
-            ))}
-          </div>
-          <p className="mt-3 text-sm text-neutral-500">填妥文件後請由領隊私下提交主辦單位，勿公開傳送球員個人資料。</p>
-        </section>
-        <section aria-labelledby="transfer-rules" className="mb-12">
-          <h2 id="transfer-rules" className="mb-4 text-xl font-black md:text-2xl">相關規定</h2>
-          <div className="space-y-6 text-sm leading-relaxed text-neutral-600 md:text-base">
-            {rules.map(rule=><div key={rule.title}><h3 className="mb-2 font-bold text-brand-black">{rule.title}</h3><ul className="list-disc space-y-2 pl-5">{rule.items.map(item=><li key={item}>{item}</li>)}</ul></div>)}
-          </div>
-        </section>
-        {regulationsUrl && <div className="border-t border-neutral-200 pt-6 text-sm text-neutral-600"><p>完整規定以 2026/27 賽季競賽規程為準。</p><a href={regulationsUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center gap-2 font-bold text-brand-blue hover:underline">查看正式競賽規程 <ExternalLink size={15} aria-hidden="true" /></a></div>}
+        {regulationsUrl && <div className="text-sm leading-relaxed text-neutral-600"><p>完整規定以 2026/27 賽季競賽規程為準。</p><a href={regulationsUrl} target="_blank" rel="noopener noreferrer" className="group mt-1 inline-flex min-h-11 items-center gap-2 rounded-sm font-bold text-brand-blue transition-colors hover:text-brand-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2">查看正式競賽規程 <ExternalLink size={15} aria-hidden="true" /></a></div>}
       </div>
     </div>
   );

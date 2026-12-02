@@ -11,7 +11,7 @@ interface PortraitPhotoProps extends Omit<React.ImgHTMLAttributes<HTMLImageEleme
  * Keep good existing portraits unchanged; allow only verified image-specific
  * framing corrections, without any runtime aspect-ratio auto-shift.
  */
-const PortraitPhoto: React.FC<PortraitPhotoProps> = ({ src, style, thumbnail = false, onError, ...props }) => {
+const PortraitPhoto: React.FC<PortraitPhotoProps> = ({ src, style, thumbnail = false, onError, ...props }: PortraitPhotoProps) => {
   const avatarStyle = getAvatarPhotoStyle(src);
   const standardUrl = thumbnail ? getImageThumbnailUrl(src, 'portrait') : src;
   // At 48 CSS px a 192px image is 4x density; keep the existing larger

@@ -1,5 +1,5 @@
-import React from 'react';
-import { FileText, ExternalLink, ChevronDown, ArrowUpRight, MessageCircle, UserPlus, UserMinus, ArrowLeftRight } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { FileText, ExternalLink, ChevronDown, ArrowUpRight, MessageCircle, UserPlus, UserMinus, ArrowLeftRight, Copy, Check } from 'lucide-react';
 import { getSeasonConfig } from '../config/seasons';
 
 const files: {title: string; format: string; description: string; url: string | null}[] = [
@@ -31,8 +31,49 @@ const rules = [
     '如因重大傷病或其他特殊原因需補登，須檢附相關資料向主辦申請；補登球員須未登錄於任何 D LEAGUE 球隊，不得從其他參賽球隊轉入。'
   ]}
 ];
+const DAY_MS = 86_400_000;
+const TAIWAN_OFFSET_MS = 8 * 60 * 60 * 1000;
+const taiwanDay = (now: number) => Math.floor((now + TAIWAN_OFFSET_MS) / DAY_MS);
+const calendarDay = (month: number, day: number) => Date.UTC(2027, month - 1, day) / DAY_MS;
+const transferWindows = [
+  {league:'L1 / L2',dates:'01.11 – 01.20',effective:'01/21',start:calendarDay(1,11),end:calendarDay(1,20)},
+  {league:'L3',dates:'02.01 – 02.10',effective:'02/11',start:calendarDay(2,1),end:calendarDay(2,10)},
+];
+const windowStatus = (today: number, start: number, end: number) => {
+  if (today < start) return { label:'尚未開放', detail:`距離開放還有 ${start-today} 天`, open:false };
+  if (today <= end) return { label:'申請中', detail:today === end ? '今日截止' : `距離截止還有 ${end-today} 天`, open:true };
+  return { label:'已截止', detail:'本次轉會窗口已結束', open:false };
+};
+const removalTemplate = '球隊名稱：\n刪除球員姓名：\n球員背號：';
+
 const TransferDocumentsPage: React.FC = () => {
   const regulationsUrl = getSeasonConfig('2026-27').regulationsUrl;
+  const [today, setToday] = useState(() => taiwanDay(Date.now()));
+  const [copyStatus, setCopyStatus] = useState<'idle'|'copied'|'failed'>('idle');
+  useEffect(() => {
+    const refresh = () => setToday(taiwanDay(Date.now()));
+    const timer = window.setInterval(refresh, 30_000);
+    window.addEventListener('focus', refresh);
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener('focus', refresh);
+      document.removeEventListener('visibilitychange', refresh);
+    };
+  }, []);
+  useEffect(() => {
+    if (copyStatus !== 'copied') return;
+    const timer = window.setTimeout(() => setCopyStatus('idle'), 2500);
+    return () => window.clearTimeout(timer);
+  }, [copyStatus]);
+  const copyRemovalTemplate = async () => {
+    try {
+      await navigator.clipboard.writeText(removalTemplate);
+      setCopyStatus('copied');
+    } catch {
+      setCopyStatus('failed');
+    }
+  };
   return (
     <div className="min-h-screen bg-neutral-50 text-brand-black">
       <div className="container mx-auto max-w-5xl px-4 pb-16 pt-10 md:px-8 md:pb-24 md:pt-16">
@@ -48,20 +89,24 @@ const TransferDocumentsPage: React.FC = () => {
             <span className="font-display text-sm font-semibold tabular-nums text-neutral-500">2027</span>
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4">
-            {[{league:'L1 / L2',dates:'01.11 – 01.20',effective:'01/21'},{league:'L3',dates:'02.01 – 02.10',effective:'02/11'}].map(item=>(
+            {transferWindows.map(item=>{
+              const status = windowStatus(today, item.start, item.end);
+              return (
               <article key={item.league} className="overflow-hidden rounded-xl bg-neutral-950 text-white">
                 <div className="px-5 pb-5 pt-5 md:px-7 md:pb-6 md:pt-6">
                   <div className="flex items-center justify-between gap-3">
                     <p className="font-display text-xl font-bold tracking-wide md:text-2xl">{item.league}</p>
-                    <span className="text-xs text-neutral-400">申請期間</span>
+                    <span className={`inline-flex items-center gap-1.5 text-xs font-medium ${status.open?'text-brand-accent':'text-neutral-300'}`}><span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${status.open?'bg-brand-accent':'bg-neutral-500'}`} />{status.label}</span>
                   </div>
                   <p className="mt-3 font-display text-[clamp(1.85rem,8vw,3rem)] font-bold leading-none tracking-tight tabular-nums">{item.dates}</p>
+                  <p className="mt-3 text-xs tabular-nums text-neutral-300 md:text-sm">{status.detail}</p>
                 </div>
                 <div className="flex items-center justify-between gap-2 border-t border-white/15 bg-white/5 px-5 py-3 text-sm text-neutral-300 md:px-7">
                   <span>核准後生效日</span><strong className="font-display text-lg font-bold tabular-nums text-white">{item.effective}</strong>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
           <p className="mt-3 text-sm leading-relaxed text-neutral-600">跨級別轉會，以<strong className="font-semibold text-brand-black">轉入球隊</strong>所屬級別的轉會期間為準。</p>
         </section>
@@ -73,7 +118,7 @@ const TransferDocumentsPage: React.FC = () => {
               const file = index===0 ? files[0] : index===2 ? files[1] : null;
               const ActionIcon = [UserPlus, UserMinus, ArrowLeftRight][index];
               return (
-                <article key={number} className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white">
+                <article key={number} className={`flex min-w-0 flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white ${!file || file.url ? 'transition-[transform,box-shadow,border-color] duration-[180ms] hover:border-neutral-300 hover:shadow-md motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none focus-within:border-brand-blue' : ''}`}>
                   <div className="flex flex-1 flex-col px-5 pb-5 pt-5 md:px-6 md:pt-6">
                     <ActionIcon size={28} strokeWidth={1.8} className="mb-4 text-brand-blue" aria-hidden="true" />
                     <h3 className="text-xl font-black">{title}</h3>
@@ -82,7 +127,7 @@ const TransferDocumentsPage: React.FC = () => {
                   <div className="min-h-[78px] border-t border-neutral-100 bg-neutral-50 px-5 py-3 md:px-6">
                     {file ? (
                       file.url ? (
-                        <a href={file.url} target="_blank" rel="noopener noreferrer" className="group flex min-h-11 items-center gap-2 rounded-sm text-sm font-bold text-brand-blue transition-colors hover:text-brand-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2" aria-label={file.title+'（'+file.format+'，開新視窗）'}>
+                        <a href={file.url} target="_blank" rel="noopener noreferrer" className="group flex min-h-11 items-center gap-2 rounded-sm text-sm font-bold text-brand-blue transition-[color,transform] duration-[180ms] hover:text-brand-black motion-safe:active:scale-[0.98] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2" aria-label={file.title+'（'+file.format+'，開新視窗）'}>
                           <FileText size={19} aria-hidden="true" className="shrink-0" /><span className="flex-1">{file.title}<span className="block text-xs font-medium">{file.format}</span></span><ArrowUpRight size={17} aria-hidden="true" className="shrink-0 transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5 motion-reduce:transition-none" />
                         </a>
                       ) : (
@@ -92,7 +137,15 @@ const TransferDocumentsPage: React.FC = () => {
                         </div>
                       )
                     ) : (
-                      <div className="flex min-h-11 items-center gap-3 text-sm text-neutral-600"><MessageCircle size={19} aria-hidden="true" className="shrink-0 text-neutral-500" /><span><span className="font-bold text-brand-black">LINE 私訊主辦</span><span className="mt-1 block text-xs text-neutral-500">免填文件</span></span></div>
+                      <div>
+                        <button type="button" onClick={copyRemovalTemplate} className="group flex min-h-11 w-full items-center gap-3 rounded-sm text-left text-sm text-brand-blue transition-[color,transform] duration-[180ms] hover:text-brand-black motion-safe:active:scale-[0.98] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2">
+                          <MessageCircle size={19} aria-hidden="true" className="shrink-0" />
+                          <span className="flex-1"><span className="font-bold">{copyStatus==='copied'?'已複製申請格式':'複製 LINE 申請格式'}</span><span className="mt-1 block text-xs font-normal text-neutral-500">免填文件</span></span>
+                          {copyStatus==='copied'?<Check size={17} aria-hidden="true" />:<Copy size={17} aria-hidden="true" className="shrink-0 transition-transform motion-safe:group-hover:scale-110 motion-reduce:transition-none" />}
+                        </button>
+                        <span role="status" className="sr-only">{copyStatus==='copied'?'已複製，可貼到 LINE':copyStatus==='failed'?'無法自動複製，請手動複製下方文字':''}</span>
+                        {copyStatus==='failed'&&<div className="mt-2"><p className="mb-2 text-xs text-neutral-600">無法自動複製，請選取下方文字。</p><textarea readOnly value={removalTemplate} onFocus={event=>event.currentTarget.select()} aria-label="LINE 申請格式" rows={3} className="w-full rounded-md border border-neutral-300 bg-white p-2 text-sm text-brand-black focus-visible:ring-2 focus-visible:ring-brand-blue" /></div>}
+                      </div>
                     )}
                   </div>
                 </article>

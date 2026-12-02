@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { FileText, ExternalLink, ChevronDown, ArrowUpRight, MessageCircle, UserPlus, UserMinus, ArrowLeftRight, Copy, Check } from 'lucide-react';
+import { FileText, ExternalLink, ChevronDown, Download, MessageCircle, UserPlus, UserMinus, ArrowLeftRight, Copy, Check } from 'lucide-react';
 import { getSeasonConfig } from '../config/seasons';
 
 const files: {title: string; format: string; description: string; url: string | null}[] = [
@@ -7,9 +7,9 @@ const files: {title: string; format: string; description: string; url: string | 
   {title:'球員轉會三方同意書',format:'PDF',description:'跨隊轉會時，由球員及雙方球隊領隊簽署。',url:`${import.meta.env.BASE_URL}documents/transfer-consent.pdf`},
 ];
 const procedures = [
-  ['01','新增球員','由領隊填寫季中新增球員 Excel 名冊，依主辦指示提交完整資料及清晰近照。球員須未登錄於其他 D LEAGUE 球隊。'],
-  ['02','刪除球員','由領隊 LINE 私訊主辦單位，提供球員姓名及背號，不需填寫表單。'],
-  ['03','跨隊轉會','由球員本人、原球隊領隊及新球隊領隊共同簽署三方同意書，再由轉入球隊領隊提交申請，並 LINE 告知新背號。'],
+  ['01','新增球員','適用於未登錄其他球隊的球員。由領隊填寫名冊，附上清晰近照及完整資料提交主辦。'],
+  ['02','刪除球員','領隊 LINE 私訊主辦，提供球員姓名及背號，無須填寫表單。'],
+  ['03','跨隊轉會','球員與雙方領隊簽署同意書，由轉入球隊領隊提交，並 LINE 告知新背號。'],
 ];
 const rules = [
   {title:'球員登錄資格',items:[
@@ -93,15 +93,15 @@ const TransferDocumentsPage: React.FC = () => {
               const status = windowStatus(today, item.start, item.end);
               return (
               <article key={item.league} className="overflow-hidden rounded-xl border border-neutral-300 bg-transparent text-brand-black">
-                <div className="px-5 pb-5 pt-5 md:px-7 md:pb-6 md:pt-6">
+                <div className="px-4 py-4 md:px-6 md:py-5">
                   <div className="flex items-center justify-between gap-3">
                     <p className="font-display text-xl font-bold tracking-wide md:text-2xl">{item.league}</p>
                     <span className={`inline-flex items-center gap-1.5 text-xs font-medium ${status.open?'text-green-700':'text-neutral-500'}`}><span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${status.open?'bg-green-600':'bg-neutral-400'}`} />{status.label}</span>
                   </div>
-                  <p className="mt-3 font-display text-[clamp(1.85rem,8vw,3rem)] font-bold leading-none tracking-tight tabular-nums">{item.dates}</p>
-                  <p className="mt-3 text-xs tabular-nums text-neutral-500 md:text-sm">{status.detail}</p>
+                  <p className="mt-2 font-display text-[clamp(1.85rem,8vw,3rem)] font-bold leading-none tracking-tight tabular-nums">{item.dates}</p>
+                  <p className="mt-2 text-xs tabular-nums text-neutral-500 md:text-sm">{status.detail}</p>
                 </div>
-                <div className="flex items-center justify-between gap-2 border-t border-neutral-200 px-5 py-3 text-sm text-neutral-600 md:px-7">
+                <div className="flex items-center justify-between gap-2 border-t border-neutral-200 px-4 py-2.5 text-sm text-neutral-600 md:px-6">
                   <span>核准後生效日</span><strong className="font-display text-lg font-bold tabular-nums text-brand-black">{item.effective}</strong>
                 </div>
               </article>
@@ -128,7 +128,7 @@ const TransferDocumentsPage: React.FC = () => {
                     {file ? (
                       file.url ? (
                         <a href={file.url} download={file.format==='Excel'?'季中新增球員資料.xlsx':'D_LEAGUE_球員轉會三方同意書.pdf'} className="group flex min-h-11 items-center gap-2 rounded-sm text-sm font-bold text-brand-blue transition-[color,transform] duration-[180ms] hover:text-brand-black motion-safe:active:scale-[0.98] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2" aria-label={'下載'+file.title+'（'+file.format+'）'}>
-                          <FileText size={19} aria-hidden="true" className="shrink-0" /><span className="flex-1">{file.title}<span className="block text-xs font-medium">{file.format}</span></span><ArrowUpRight size={17} aria-hidden="true" className="shrink-0 transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5 motion-reduce:transition-none" />
+                          <FileText size={19} aria-hidden="true" className="shrink-0" /><span className="min-w-0 flex-1">{index===0?'下載新增球員名冊':'下載三方同意書'}<span className="mt-0.5 block text-xs font-normal text-neutral-500">{file.format} · {file.format==='Excel'?'.xlsx':'.pdf'}</span></span><Download size={18} aria-hidden="true" className="shrink-0 transition-transform motion-safe:group-hover:translate-y-0.5 motion-reduce:transition-none" />
                         </a>
                       ) : (
                         <div className="flex min-h-11 items-center gap-3 text-sm text-neutral-600">

@@ -231,7 +231,7 @@ try {
         priority: image.getAttribute('fetchpriority'), decoding: image.decoding,
       })));
       for (const image of initial) {
-        if (!/\\.webp$/.test(image.src ?? '') || image.loading !== 'eager' ||
+        if (!/\.webp$/.test(image.src ?? '') || image.loading !== 'eager' ||
             image.priority !== 'high' || image.decoding !== 'async') {
           fail(width + ': kit is not an eager, high-priority WebP image');
         }
@@ -245,6 +245,25 @@ try {
           rect.right <= window.innerWidth + 1;
       }));
       if (!fits) fail(width + ': kit images are outside the viewport');
+      // Restore the approved icon dimensions, not the much larger generic
+      // shirt-image CSS rules. Verify the image and its wrapper independently.
+      const sizes = await kits.evaluateAll((images) => images.map((image) => {
+        const imageRect = image.getBoundingClientRect();
+        const wrapperRect = image.parentElement.getBoundingClientRect();
+        return {
+          width: imageRect.width, height: imageRect.height,
+          wrapperWidth: wrapperRect.width, wrapperHeight: wrapperRect.height,
+        };
+      }));
+      const expectedWidth = width < 640 ? 32 : 40;
+      const expectedHeight = width < 640 ? 44 : 52;
+      if (sizes.length !== 2 || sizes.some((size) =>
+        Math.abs(size.width - expectedWidth) > 1 ||
+        Math.abs(size.height - expectedHeight) > 1 ||
+        Math.abs(size.wrapperWidth - expectedWidth) > 1 ||
+        Math.abs(size.wrapperHeight - expectedHeight) > 1)) {
+        fail(width + ': team kit size changed from approved dimensions: ' + JSON.stringify(sizes));
+      }
     } finally {
       await context.close();
     }

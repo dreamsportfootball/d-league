@@ -65,7 +65,7 @@
   scrollbar-width: none;
 }
 
-[role="img"][aria-label$="球衣"]:has(> img) {
+[role="img"][aria-label$="球衣"]:not([data-team-kit]):has(> img) {
   width: 4.1667rem;
   height: 5rem;
 }
@@ -80,14 +80,14 @@ section[aria-label="店家餐點照片"] > .grid > div {
 }
 
 @media (min-width: 768px) {
-  [role="img"][aria-label$="球衣"]:has(> img) {
+  [role="img"][aria-label$="球衣"]:not([data-team-kit]):has(> img) {
     width: 7.5rem;
     height: 9rem;
   }
 }
 
 @media (min-width: 1280px) {
-  [role="img"][aria-label$="球衣"]:has(> img) {
+  [role="img"][aria-label$="球衣"]:not([data-team-kit]):has(> img) {
     width: 8.3333rem;
     height: 10rem;
   }

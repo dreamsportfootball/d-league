@@ -24,6 +24,7 @@ const MatchPage = lazy(() => import('./pages/MatchPage'));
 const RoundPage = lazy(() => import('./pages/RoundPage'));
 const MediaPage = lazy(() => import('./pages/MediaPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
+const TransferDocumentsPage = lazy(() => import('./pages/TransferDocumentsPage'));
 const CupPage = lazy(() => import('./pages/CupPage'));
 const RegistrationPage = lazy(() => import('./pages/RegistrationPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
@@ -466,7 +467,9 @@ const ScrollMemory: React.FC = () => {
   return null;
 };
 
-const App: React.FC = () => (
+const App: React.FC = () => {
+  const { pathname } = useLocation();
+  return (
   <SeasonProvider>
     <div className="flex min-h-screen w-full flex-col overflow-x-hidden bg-neutral-50 font-sans text-brand-black">
       <a
@@ -504,6 +507,7 @@ const App: React.FC = () => (
               <Route path="/rounds/:seasonId/:league/:round" element={<RoundPage />} />
               <Route path="/media" element={<MediaPage />} />
               <Route path="/about" element={<AboutPage />} />
+              <Route path="/transfer-documents" element={<TransferDocumentsPage />} />
               <Route path="/cup" element={<CupPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
@@ -514,7 +518,7 @@ const App: React.FC = () => (
       <section
         aria-label="網站瀏覽統計"
         data-site-view-count-bar
-        className="flow-root w-full bg-white pb-5"
+        className={`flow-root w-full pb-5 ${pathname === '/transfer-documents' ? 'bg-neutral-50' : 'bg-white'}`}
       >
         <div className="container mx-auto px-4 text-center md:px-6">
           <SiteViewCount />
@@ -523,6 +527,7 @@ const App: React.FC = () => (
       <Footer />
     </div>
   </SeasonProvider>
-);
+  );
+};
 
 export default App;

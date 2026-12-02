@@ -193,7 +193,7 @@ const Seo: React.FC = () => {
       };
     }
 
-    const basePage = pageSeo[pathname] ?? {
+    const basePage = (pathname === '/transfer-documents' ? { label: '轉會文件', description: 'D LEAGUE 2026/27 球員名單異動、轉會申請期間、流程與文件下載。' } : pageSeo[pathname]) ?? {
       label: '找不到此頁面',
       description: DEFAULT_DESCRIPTION,
     };

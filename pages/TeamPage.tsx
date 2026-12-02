@@ -34,7 +34,7 @@ import { useFollowedTeam } from '../hooks/useFollowedTeam';
 import { useMatchDialogQuery } from '../hooks/useMatchDialogQuery';
 import { calculateLeagueTable } from '../services/competitionEngine';
 import { getPlayerIdentity, getTeamHistory, getTeamIdentity } from '../services/entityData';
-import { getLatestPlayerImageUrl } from '../services/seasonDataJson';
+import { assetUrl, getLatestPlayerImageUrl } from '../services/seasonDataJson';
 import { getTeamStaffProfiles } from '../services/staffData';
 import { MatchStatus, type Match } from '../types';
 import { formatTaipeiMonthDayWeekday, formatTaipeiTime } from '../utils/dateFormat';
@@ -164,41 +164,13 @@ const MiniKitIcon: React.FC<MiniKitIconProps> = ({
   visualScale = 1,
 }) => {
   const [imageFailed, setImageFailed] = useState(false);
+  const [useOriginal, setUseOriginal] = useState(false);
   const [normalizedUrl, setNormalizedUrl] = useState<string | null>(null);
   const [imageReady, setImageReady] = useState(false);
-  const imageUrl = image ? `${import.meta.env.BASE_URL}${image}` : null;
-
-  useEffect(() => {
-    setImageFailed(false);
-    setNormalizedUrl(null);
-    setImageReady(false);
-    if (!imageUrl) return undefined;
-
-    const preload = new Image();
-    preload.onload = () => {
-      if (normalizeSilhouette) {
-        try {
-          setNormalizedUrl(normalizeKitSilhouette(preload));
-        } catch {
-          // Fall back to the unchanged kit image if pixel access is unavailable.
-          setNormalizedUrl(null);
-        }
-      }
-      setImageReady(true);
-    };
-    preload.onerror = () => {
-      setImageFailed(true);
-      setImageReady(true);
-    };
-    preload.src = imageUrl;
-
-    return () => {
-      preload.onload = null;
-      preload.onerror = null;
-    };
-  }, [imageUrl, normalizeSilhouette]);
-
-  const showRealKit = Boolean(imageUrl && !imageFailed && imageReady);
+  const optimizedUrl = image ? assetUrl(image) : null;
+  const originalUrl = image ? `${import.meta.env.BASE_URL}${image}` : null;
+  const imageUrl = useOriginal ? originalUrl : optimizedUrl;
+  const showRealKit = Boolean(imageUrl && !imageFailed);
 
   return (
     <span
@@ -206,16 +178,42 @@ const MiniKitIcon: React.FC<MiniKitIconProps> = ({
       aria-label={label}
       title={label}
       draggable={false}
-      className="inline-flex h-11 w-8 shrink-0 select-none items-center justify-center sm:h-[52px] sm:w-10"
+      data-team-kit={label}
+      className="relative inline-flex h-11 w-8 shrink-0 select-none items-center justify-center sm:h-[52px] sm:w-10"
     >
-      {showRealKit ? (
-        <span
+      {showRealKit && (
+        <img
+          src={normalizedUrl ?? imageUrl ?? undefined}
+          alt=""
           aria-hidden="true"
           draggable={false}
-          className="pointer-events-none block h-full w-full select-none bg-contain bg-center bg-no-repeat drop-shadow-[0_1px_1px_rgba(0,0,0,0.12)] [-webkit-user-drag:none]"
-          style={{ backgroundImage: `url(${normalizedUrl ?? imageUrl})`, transform: `scale(${visualScale})`, transformOrigin: 'center center' }}
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+          className="pointer-events-none absolute inset-0 block h-full w-full select-none object-contain drop-shadow-[0_1px_1px_rgba(0,0,0,0.12)] [-webkit-user-drag:none]"
+          style={{ visibility: imageReady ? 'visible' : 'hidden', transform: `scale(${visualScale})`, transformOrigin: 'center center' }}
+          onLoad={(event) => {
+            if (normalizeSilhouette && !normalizedUrl) {
+              try {
+                setNormalizedUrl(normalizeKitSilhouette(event.currentTarget));
+              } catch {
+                // Keep the original silhouette if canvas access is unavailable.
+              }
+            }
+            setImageReady(true);
+          }}
+          onError={() => {
+            setImageReady(false);
+            setNormalizedUrl(null);
+            if (!useOriginal && optimizedUrl !== originalUrl) {
+              setUseOriginal(true);
+            } else {
+              setImageFailed(true);
+            }
+          }}
         />
-      ) : (
+      )}
+      {(!showRealKit || !imageReady) && (
         <span
           aria-hidden="true"
           className="pointer-events-none block h-6 w-6 select-none drop-shadow-[0_1px_1px_rgba(0,0,0,0.16)] sm:h-7 sm:w-7"
@@ -503,17 +501,11 @@ const TeamPage: React.FC = () => {
               className="inline-flex min-h-11 items-center text-xs font-bold text-neutral-500 hover:text-brand-black"
             />
             {seasonId === '2026-27' && (
-              <div className="h-11 overflow-visible md:hidden">
-                <MiniTeamKits team={team} seasonId={seasonId} />
+              <div className="h-11 overflow-visible md:absolute md:right-0 md:top-0 md:h-auto">
+                <MiniTeamKits key={`${seasonId}:${team.id}`} team={team} seasonId={seasonId} />
               </div>
             )}
           </div>
-
-          {seasonId === '2026-27' && (
-            <div className="absolute right-0 top-0 hidden md:block">
-              <MiniTeamKits team={team} seasonId={seasonId} />
-            </div>
-          )}
 
           <div className="mt-6 flex min-w-0 items-start gap-5 sm:items-center sm:gap-7 md:mt-4 md:pr-28">
             {team.logo && failedTeamLogo !== team.logo && (
@@ -521,8 +513,18 @@ const TeamPage: React.FC = () => {
                 <img
                   src={team.logo}
                   alt={`${team.name} 隊徽`}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
                   className="max-h-full max-w-full object-contain"
-                  onError={() => setFailedTeamLogo(team.logo)}
+                  onError={(event) => {
+                    const image = event.currentTarget;
+                    if (image.getAttribute('src') === team.logo && /\.webp$/i.test(team.logo)) {
+                      image.src = team.logo.replace(/\.webp$/i, '.png');
+                      return;
+                    }
+                    setFailedTeamLogo(team.logo);
+                  }}
                 />
               </div>
             )}
@@ -643,7 +645,7 @@ const TeamPage: React.FC = () => {
                   className="group grid min-h-16 grid-cols-[3rem_2.5rem_minmax(0,1fr)] items-center gap-3 border-b border-neutral-100 py-3 transition-colors hover:bg-neutral-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-blue"
                   aria-label={`查看 ${player.name} 球員個人資料`}
                 >
-                  <StaffAvatar src={getLatestPlayerImageUrl(player)} name={player.name} />
+                  <StaffAvatar src={getLatestPlayerImageUrl(player)} name={player.name} compactRoster />
                   <span className="font-display text-xl font-black tabular-nums text-brand-blue">{player.number}</span>
                   <div className="min-w-0">
                     <p className="break-words text-sm font-bold text-brand-black group-hover:text-brand-blue">{player.name}</p>

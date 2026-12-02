@@ -209,6 +209,109 @@ try {
     fail(`media image is not WebP: ${localMediaImage.currentSrc}`);
   }
 
+  // Team kits must request optimized images immediately and render only one pair
+  // at every breakpoint, including a cold mobile navigation.
+  for (const width of [375, 390, 768, 1024, 1280, 1440]) {
+    const context = await browser.newContext({
+      viewport: { width, height: 900 },
+      locale: 'zh-TW',
+      timezoneId: 'Asia/Taipei',
+      serviceWorkers: 'block',
+    });
+    try {
+      const page = await context.newPage();
+      await page.goto(baseUrl + '/#/teams/kuromi?season=2026-27', {
+        waitUntil: 'domcontentloaded', timeout: 20000,
+      });
+      const kits = page.locator('[data-team-kit] img');
+      await kits.first().waitFor({ state: 'attached', timeout: 15000 });
+      if (await kits.count() !== 2) fail(width + ': expected exactly two kit images');
+      const initial = await kits.evaluateAll((images) => images.map((image) => ({
+        src: image.getAttribute('src'), loading: image.loading,
+        priority: image.getAttribute('fetchpriority'), decoding: image.decoding,
+      })));
+      for (const image of initial) {
+        if (!/\.webp$/.test(image.src ?? '') || image.loading !== 'eager' ||
+            image.priority !== 'high' || image.decoding !== 'async') {
+          fail(width + ': kit is not an eager, high-priority WebP image');
+        }
+      }
+      await page.waitForFunction(() => [...document.querySelectorAll('[data-team-kit] img')]
+        .every((image) => image.complete && image.naturalWidth > 0 &&
+          getComputedStyle(image).visibility === 'visible'), null, { timeout: 15000 });
+      const fits = await kits.evaluateAll((images) => images.every((image) => {
+        const rect = image.getBoundingClientRect();
+        return rect.width > 0 && rect.height > 0 && rect.left >= 0 &&
+          rect.right <= window.innerWidth + 1;
+      }));
+      if (!fits) fail(width + ': kit images are outside the viewport');
+      // Restore the approved icon dimensions, not the much larger generic
+      // shirt-image CSS rules. Verify the image and its wrapper independently.
+      const sizes = await kits.evaluateAll((images) => images.map((image) => {
+        const imageRect = image.getBoundingClientRect();
+        const wrapperRect = image.parentElement.getBoundingClientRect();
+        return {
+          width: imageRect.width, height: imageRect.height,
+          wrapperWidth: wrapperRect.width, wrapperHeight: wrapperRect.height,
+        };
+      }));
+      const expectedWidth = width < 640 ? 32 : 40;
+      const expectedHeight = width < 640 ? 44 : 52;
+      if (sizes.length !== 2 || sizes.some((size) =>
+        Math.abs(size.width - expectedWidth) > 1 ||
+        Math.abs(size.height - expectedHeight) > 1 ||
+        Math.abs(size.wrapperWidth - expectedWidth) > 1 ||
+        Math.abs(size.wrapperHeight - expectedHeight) > 1)) {
+        fail(width + ': team kit size changed from approved dimensions: ' + JSON.stringify(sizes));
+      }
+    } finally {
+      await context.close();
+    }
+  }
+
+  // Test the actual roster on both sizes without changing the approved crops.
+  for (const context of [mobileContext, desktopContext]) {
+    const page = await context.newPage();
+    try {
+      await page.goto(baseUrl + '/#/teams/kuromi?season=2026-27', {
+        waitUntil: 'domcontentloaded', timeout: 20000,
+      });
+      const badge = page.getByRole('img', { name: 'KUROMI 隊徽' });
+      await badge.waitFor({ state: 'visible', timeout: 15000 });
+      if (await badge.getAttribute('fetchpriority') !== 'high') fail('team badge not prioritized');
+      await page.waitForFunction(() => {
+        const badge = document.querySelector('img[alt="KUROMI 隊徽"]');
+        return badge?.complete && badge.naturalWidth > 0;
+      }, null, { timeout: 15000 });
+      const roster = page.getByRole('heading', { name: '球員名單', exact: true }).locator('xpath=ancestor::section[1]');
+      const portraits = roster.locator('a[href*="/players/"] img');
+      await portraits.first().waitFor({ state: 'attached', timeout: 15000 });
+      const items = await portraits.evaluateAll((images) => images.map((image) => ({
+        src: image.getAttribute('src') ?? '',
+        lazy: image.loading === 'lazy',
+        transformed: Boolean(image.style.transform),
+        width: image.parentElement.getBoundingClientRect().width,
+        height: image.parentElement.getBoundingClientRect().height,
+      })));
+      if (!items.some((item) => /\.thumb-192\.webp$/.test(item.src))) fail('compact roster thumbnails missing');
+      if (items.some((item) => !item.lazy || Math.abs(item.width - 48) > 1 || Math.abs(item.height - 48) > 1)) {
+        fail('roster loading or avatar size changed');
+      }
+      if (items.some((item) => item.transformed && /\.thumb-192\.webp$/.test(item.src))) {
+        fail('magnified portraits must retain the larger thumbnail');
+      }
+      const first = roster.locator('img[src$=".thumb-192.webp"]').first();
+      await first.scrollIntoViewIfNeeded();
+      const loaded = await first.evaluate(async (image) => {
+        try { await image.decode(); } catch { return false; }
+        return image.naturalWidth > 0 && /\.thumb-192\.webp$/.test(image.currentSrc);
+      });
+      if (!loaded) fail('compact roster thumbnail failed to load');
+    } finally {
+      await page.close();
+    }
+  }
+
   await inspectRoute(mobileContext, '/cup');
   await inspectRoute(mobileContext, '/about');
   console.log(`Image performance validation passed: ${report.fileCount} images, ${report.savedPercent}% saved`);

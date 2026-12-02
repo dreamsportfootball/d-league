@@ -117,9 +117,9 @@ const MATCH_TEAM_KIT_VARIANTS: Partial<
       t_kaohsiung_hk_2026: 'home',
     },
     'm2627-019': {
-      // Organizer-approved: 2026-12-06 L1 KUROMI white away vs Chiayi 235 dark purple away.
-      t_kuromi_2026: 'away',
-      t_chiayi_235_2026: 'away',
+      // Organizer-approved: 2026-12-06 L1 KUROMI navy home vs Chiayi 235 light gray-blue home.
+      t_kuromi_2026: 'home',
+      t_chiayi_235_2026: 'home',
     },
     'm2627-024': {
       // Organizer-approved color separation: 2026-12-06 L2 SOUTHBOYS vs Kaohsiung Hongkongers: yellow-black home.

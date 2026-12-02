@@ -167,7 +167,7 @@ const TransferDocumentsPage: React.FC = () => {
           </div>
           <div className="divide-y divide-neutral-200 overflow-hidden rounded-xl border border-neutral-200 bg-white">
             {rules.map(rule=>(
-              <details key={rule.title} className="group">
+              <details key={rule.title} name="transfer-rules-accordion" className="group">
                 <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-bold transition-colors hover:text-brand-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-blue md:text-base [&::-webkit-details-marker]:hidden">
                   {rule.title}
                   <ChevronDown size={19} aria-hidden="true" className="shrink-0 text-neutral-500 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" />

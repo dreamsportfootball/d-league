@@ -158,7 +158,7 @@ const TransferDocumentsPage: React.FC = () => {
         <section aria-labelledby="transfer-rules" className="mb-10 md:mb-14">
           <h2 id="transfer-rules" className="mb-5 text-xl font-black md:text-2xl">重要規定</h2>
           <div className="mb-4 rounded-xl border border-neutral-200 bg-white p-5 md:p-6">
-            <ul className="space-y-3 text-sm leading-relaxed text-neutral-600 md:text-base">
+            <ul className="space-y-2 text-xs leading-relaxed text-neutral-600 md:text-sm">
               <li><strong className="text-brand-black">12–20 人</strong>：異動後各隊仍須符合登錄人數。</li>
               <li><strong className="text-brand-black">一人一隊</strong>：不得同時登錄於不同球隊。</li>
               <li><strong className="text-brand-black">核准後生效</strong>：未核准或尚未生效，不得代表新隊出賽。</li>

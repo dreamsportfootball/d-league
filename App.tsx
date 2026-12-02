@@ -24,6 +24,7 @@ const MatchPage = lazy(() => import('./pages/MatchPage'));
 const RoundPage = lazy(() => import('./pages/RoundPage'));
 const MediaPage = lazy(() => import('./pages/MediaPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
+const TransferDocumentsPage = lazy(() => import('./pages/TransferDocumentsPage'));
 const CupPage = lazy(() => import('./pages/CupPage'));
 const RegistrationPage = lazy(() => import('./pages/RegistrationPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
@@ -504,6 +505,7 @@ const App: React.FC = () => (
               <Route path="/rounds/:seasonId/:league/:round" element={<RoundPage />} />
               <Route path="/media" element={<MediaPage />} />
               <Route path="/about" element={<AboutPage />} />
+              <Route path="/transfer-documents" element={<TransferDocumentsPage />} />
               <Route path="/cup" element={<CupPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>

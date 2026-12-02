@@ -3,8 +3,8 @@ import { FileText, ExternalLink, ChevronDown, ArrowUpRight, MessageCircle, UserP
 import { getSeasonConfig } from '../config/seasons';
 
 const files: {title: string; format: string; description: string; url: string | null}[] = [
-  {title:'季中新增球員資料',format:'Excel',description:'新增尚未登錄於其他 D LEAGUE 球隊的球員。',url:null},
-  {title:'球員轉會三方同意書',format:'PDF',description:'跨隊轉會時，由球員及雙方球隊領隊簽署。',url:null},
+  {title:'季中新增球員資料',format:'Excel',description:'新增尚未登錄於其他 D LEAGUE 球隊的球員。',url:`${import.meta.env.BASE_URL}documents/new-player-registration.xlsx`},
+  {title:'球員轉會三方同意書',format:'PDF',description:'跨隊轉會時，由球員及雙方球隊領隊簽署。',url:`${import.meta.env.BASE_URL}documents/transfer-consent.pdf`},
 ];
 const procedures = [
   ['01','新增球員','由領隊填寫季中新增球員 Excel 名冊，依主辦指示提交完整資料及清晰近照。球員須未登錄於其他 D LEAGUE 球隊。'],
@@ -127,7 +127,7 @@ const TransferDocumentsPage: React.FC = () => {
                   <div className="min-h-[78px] border-t border-neutral-100 bg-neutral-50 px-5 py-3 md:px-6">
                     {file ? (
                       file.url ? (
-                        <a href={file.url} target="_blank" rel="noopener noreferrer" className="group flex min-h-11 items-center gap-2 rounded-sm text-sm font-bold text-brand-blue transition-[color,transform] duration-[180ms] hover:text-brand-black motion-safe:active:scale-[0.98] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2" aria-label={file.title+'（'+file.format+'，開新視窗）'}>
+                        <a href={file.url} download={file.format==='Excel'?'季中新增球員資料.xlsx':'D_LEAGUE_球員轉會三方同意書.pdf'} className="group flex min-h-11 items-center gap-2 rounded-sm text-sm font-bold text-brand-blue transition-[color,transform] duration-[180ms] hover:text-brand-black motion-safe:active:scale-[0.98] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2" aria-label={'下載'+file.title+'（'+file.format+'）'}>
                           <FileText size={19} aria-hidden="true" className="shrink-0" /><span className="flex-1">{file.title}<span className="block text-xs font-medium">{file.format}</span></span><ArrowUpRight size={17} aria-hidden="true" className="shrink-0 transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5 motion-reduce:transition-none" />
                         </a>
                       ) : (

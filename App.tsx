@@ -467,7 +467,9 @@ const ScrollMemory: React.FC = () => {
   return null;
 };
 
-const App: React.FC = () => (
+const App: React.FC = () => {
+  const { pathname } = useLocation();
+  return (
   <SeasonProvider>
     <div className="flex min-h-screen w-full flex-col overflow-x-hidden bg-neutral-50 font-sans text-brand-black">
       <a
@@ -516,7 +518,7 @@ const App: React.FC = () => (
       <section
         aria-label="網站瀏覽統計"
         data-site-view-count-bar
-        className="flow-root w-full bg-white pb-5"
+        className={`flow-root w-full pb-5 ${pathname === '/transfer-documents' ? 'bg-neutral-50' : 'bg-white'}`}
       >
         <div className="container mx-auto px-4 text-center md:px-6">
           <SiteViewCount />
@@ -525,6 +527,7 @@ const App: React.FC = () => (
       <Footer />
     </div>
   </SeasonProvider>
-);
+  );
+};
 
 export default App;

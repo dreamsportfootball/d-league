@@ -269,6 +269,49 @@ try {
     }
   }
 
+  // Test the actual roster on both sizes without changing the approved crops.
+  for (const context of [mobileContext, desktopContext]) {
+    const page = await context.newPage();
+    try {
+      await page.goto(baseUrl + '/#/teams/kuromi?season=2026-27', {
+        waitUntil: 'domcontentloaded', timeout: 20000,
+      });
+      const badge = page.getByRole('img', { name: 'KUROMI 隊徽' });
+      await badge.waitFor({ state: 'visible', timeout: 15000 });
+      if (await badge.getAttribute('fetchpriority') !== 'high') fail('team badge not prioritized');
+      await page.waitForFunction(() => {
+        const badge = document.querySelector('img[alt="KUROMI 隊徽"]');
+        return badge?.complete && badge.naturalWidth > 0;
+      }, null, { timeout: 15000 });
+      const roster = page.getByRole('heading', { name: '球員名單', exact: true }).locator('xpath=ancestor::section[1]');
+      const portraits = roster.locator('a[href*="/players/"] img');
+      await portraits.first().waitFor({ state: 'attached', timeout: 15000 });
+      const items = await portraits.evaluateAll((images) => images.map((image) => ({
+        src: image.getAttribute('src') ?? '',
+        lazy: image.loading === 'lazy',
+        transformed: Boolean(image.style.transform),
+        width: image.parentElement.getBoundingClientRect().width,
+        height: image.parentElement.getBoundingClientRect().height,
+      })));
+      if (!items.some((item) => /\.thumb-192\.webp$/.test(item.src))) fail('compact roster thumbnails missing');
+      if (items.some((item) => !item.lazy || Math.abs(item.width - 48) > 1 || Math.abs(item.height - 48) > 1)) {
+        fail('roster loading or avatar size changed');
+      }
+      if (items.some((item) => item.transformed && /\.thumb-192\.webp$/.test(item.src))) {
+        fail('magnified portraits must retain the larger thumbnail');
+      }
+      const first = roster.locator('img[src$=".thumb-192.webp"]').first();
+      await first.scrollIntoViewIfNeeded();
+      const loaded = await first.evaluate(async (image) => {
+        try { await image.decode(); } catch { return false; }
+        return image.naturalWidth > 0 && /\.thumb-192\.webp$/.test(image.currentSrc);
+      });
+      if (!loaded) fail('compact roster thumbnail failed to load');
+    } finally {
+      await page.close();
+    }
+  }
+
   await inspectRoute(mobileContext, '/cup');
   await inspectRoute(mobileContext, '/about');
   console.log(`Image performance validation passed: ${report.fileCount} images, ${report.savedPercent}% saved`);

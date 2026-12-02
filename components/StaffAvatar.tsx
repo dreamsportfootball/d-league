@@ -6,9 +6,10 @@ interface StaffAvatarProps {
   src?: string;
   name: string;
   large?: boolean;
+  compactRoster?: boolean;
 }
 
-const StaffAvatar: React.FC<StaffAvatarProps> = ({ src, name, large = false }) => {
+const StaffAvatar: React.FC<StaffAvatarProps> = ({ src, name, large = false, compactRoster = false }) => {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const showImage = Boolean(src && src !== failedSrc);
   return (
@@ -20,7 +21,7 @@ const StaffAvatar: React.FC<StaffAvatarProps> = ({ src, name, large = false }) =
         <PortraitPhoto
           src={src ?? ''}
           alt={name + ' 大頭貼'}
-          thumbnail={!large}
+          thumbnail={large ? false : compactRoster ? 'compact' : true}
           loading={large ? 'eager' : 'lazy'}
           decoding="async"
           className="h-full w-full object-cover"

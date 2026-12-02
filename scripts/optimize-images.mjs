@@ -228,13 +228,16 @@ export const optimizeImages = async () => {
     }
   }
   const webpFiles = await collectImages(OPTIMIZED_PUBLIC_DIR, /\.webp$/i);
-  const thumbnails = await processWithConcurrency(webpFiles.filter((sourcePath) => {
-    const relative = toPosixPath(path.relative(OPTIMIZED_PUBLIC_DIR, sourcePath));
-    return /\/players\//i.test(relative) || newsImages.has(relative);
-  }), 4, async (sourcePath) => {
+  const thumbnailJobs = webpFiles.flatMap((sourcePath) => {
     const relative = toPosixPath(path.relative(OPTIMIZED_PUBLIC_DIR, sourcePath));
     const portrait = /\/players\//i.test(relative);
-    const width = portrait ? 320 : 768;
+    if (!portrait && !newsImages.has(relative)) return [];
+    const widths = portrait
+      ? (/\/seasons\/2026-27\/players\//i.test('/' + relative) ? [320, 192] : [320])
+      : [768];
+    return widths.map((width) => ({ sourcePath, relative, portrait, width }));
+  });
+  const thumbnails = await processWithConcurrency(thumbnailJobs, 4, async ({ sourcePath, relative, portrait, width }) => {
     const output = sourcePath.replace(/\.webp$/i, `.thumb-${width}.webp`);
     const owner = webpOwners.get(sourcePath);
     const original = path.join(PUBLIC_DIR, path.relative(OPTIMIZED_PUBLIC_DIR, owner ?? sourcePath));

@@ -513,8 +513,18 @@ const TeamPage: React.FC = () => {
                 <img
                   src={team.logo}
                   alt={`${team.name} 隊徽`}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
                   className="max-h-full max-w-full object-contain"
-                  onError={() => setFailedTeamLogo(team.logo)}
+                  onError={(event) => {
+                    const image = event.currentTarget;
+                    if (image.getAttribute('src') === team.logo && /\.webp$/i.test(team.logo)) {
+                      image.src = team.logo.replace(/\.webp$/i, '.png');
+                      return;
+                    }
+                    setFailedTeamLogo(team.logo);
+                  }}
                 />
               </div>
             )}
@@ -635,7 +645,7 @@ const TeamPage: React.FC = () => {
                   className="group grid min-h-16 grid-cols-[3rem_2.5rem_minmax(0,1fr)] items-center gap-3 border-b border-neutral-100 py-3 transition-colors hover:bg-neutral-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-blue"
                   aria-label={`查看 ${player.name} 球員個人資料`}
                 >
-                  <StaffAvatar src={getLatestPlayerImageUrl(player)} name={player.name} />
+                  <StaffAvatar src={getLatestPlayerImageUrl(player)} name={player.name} compactRoster />
                   <span className="font-display text-xl font-black tabular-nums text-brand-blue">{player.number}</span>
                   <div className="min-w-0">
                     <p className="break-words text-sm font-bold text-brand-black group-hover:text-brand-blue">{player.name}</p>

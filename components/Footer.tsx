@@ -69,6 +69,7 @@ const Footer: React.FC = () => {
                   </a>
                 </li>
               )}
+              <li><FooterLink to="/transfer-documents">轉會文件</FooterLink></li>
             </ul>
           </div>
 

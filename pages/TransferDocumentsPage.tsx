@@ -92,17 +92,17 @@ const TransferDocumentsPage: React.FC = () => {
             {transferWindows.map(item=>{
               const status = windowStatus(today, item.start, item.end);
               return (
-              <article key={item.league} className="overflow-hidden rounded-xl bg-neutral-950 text-white">
+              <article key={item.league} className="overflow-hidden rounded-xl border border-neutral-300 bg-transparent text-brand-black">
                 <div className="px-5 pb-5 pt-5 md:px-7 md:pb-6 md:pt-6">
                   <div className="flex items-center justify-between gap-3">
                     <p className="font-display text-xl font-bold tracking-wide md:text-2xl">{item.league}</p>
-                    <span className={`inline-flex items-center gap-1.5 text-xs font-medium ${status.open?'text-brand-accent':'text-neutral-300'}`}><span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${status.open?'bg-brand-accent':'bg-neutral-500'}`} />{status.label}</span>
+                    <span className={`inline-flex items-center gap-1.5 text-xs font-medium ${status.open?'text-green-700':'text-neutral-500'}`}><span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${status.open?'bg-green-600':'bg-neutral-400'}`} />{status.label}</span>
                   </div>
                   <p className="mt-3 font-display text-[clamp(1.85rem,8vw,3rem)] font-bold leading-none tracking-tight tabular-nums">{item.dates}</p>
-                  <p className="mt-3 text-xs tabular-nums text-neutral-300 md:text-sm">{status.detail}</p>
+                  <p className="mt-3 text-xs tabular-nums text-neutral-500 md:text-sm">{status.detail}</p>
                 </div>
-                <div className="flex items-center justify-between gap-2 border-t border-white/15 bg-white/5 px-5 py-3 text-sm text-neutral-300 md:px-7">
-                  <span>核准後生效日</span><strong className="font-display text-lg font-bold tabular-nums text-white">{item.effective}</strong>
+                <div className="flex items-center justify-between gap-2 border-t border-neutral-200 px-5 py-3 text-sm text-neutral-600 md:px-7">
+                  <span>核准後生效日</span><strong className="font-display text-lg font-bold tabular-nums text-brand-black">{item.effective}</strong>
                 </div>
               </article>
               );

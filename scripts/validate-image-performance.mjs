@@ -209,6 +209,47 @@ try {
     fail(`media image is not WebP: ${localMediaImage.currentSrc}`);
   }
 
+  // Team kits must request optimized images immediately and render only one pair
+  // at every breakpoint, including a cold mobile navigation.
+  for (const width of [375, 390, 768, 1024, 1280, 1440]) {
+    const context = await browser.newContext({
+      viewport: { width, height: 900 },
+      locale: 'zh-TW',
+      timezoneId: 'Asia/Taipei',
+      serviceWorkers: 'block',
+    });
+    try {
+      const page = await context.newPage();
+      await page.goto(baseUrl + '/#/teams/kuromi?season=2026-27', {
+        waitUntil: 'domcontentloaded', timeout: 20000,
+      });
+      const kits = page.locator('[data-team-kit] img');
+      await kits.first().waitFor({ state: 'attached', timeout: 15000 });
+      if (await kits.count() !== 2) fail(width + ': expected exactly two kit images');
+      const initial = await kits.evaluateAll((images) => images.map((image) => ({
+        src: image.getAttribute('src'), loading: image.loading,
+        priority: image.getAttribute('fetchpriority'), decoding: image.decoding,
+      })));
+      for (const image of initial) {
+        if (!/\\.webp$/.test(image.src ?? '') || image.loading !== 'eager' ||
+            image.priority !== 'high' || image.decoding !== 'async') {
+          fail(width + ': kit is not an eager, high-priority WebP image');
+        }
+      }
+      await page.waitForFunction(() => [...document.querySelectorAll('[data-team-kit] img')]
+        .every((image) => image.complete && image.naturalWidth > 0 &&
+          getComputedStyle(image).visibility === 'visible'), null, { timeout: 15000 });
+      const fits = await kits.evaluateAll((images) => images.every((image) => {
+        const rect = image.getBoundingClientRect();
+        return rect.width > 0 && rect.height > 0 && rect.left >= 0 &&
+          rect.right <= window.innerWidth + 1;
+      }));
+      if (!fits) fail(width + ': kit images are outside the viewport');
+    } finally {
+      await context.close();
+    }
+  }
+
   await inspectRoute(mobileContext, '/cup');
   await inspectRoute(mobileContext, '/about');
   console.log(`Image performance validation passed: ${report.fileCount} images, ${report.savedPercent}% saved`);

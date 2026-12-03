@@ -8,7 +8,7 @@ const scenarios = [
   { name: 'standalone-cross-league', path: '/matches/m2627-003', start: 'm2627-003', next: 'm2627-004', direct: true },
   { name: 'black-knights-default-away-kit', path: '/schedule?season=2026-27&match=m2627-021', start: 'm2627-021', next: 'm2627-022' },
   { name: 'pingtung-regular-purple-home-kit', path: '/schedule?season=2026-27&match=m2627-010', start: 'm2627-010', next: 'm2627-011' },
-  { name: 'southboys-regular-green-home-kit', path: '/schedule?season=2026-27&match=m2627-024', start: 'm2627-024', next: 'm2627-025' },
+  { name: 'southboys-hongkongers-both-away-kits', path: '/schedule?season=2026-27&match=m2627-024', start: 'm2627-024', next: 'm2627-025' },
   { name: 'pingtung-regular-white-away-kit', path: '/schedule?season=2026-27&match=m2627-028', start: 'm2627-028', next: 'm2627-029' },
   { name: 'historical-cross-league', path: '/schedule?season=2025-26&match=m2', start: 'm2', next: 'm3' },
   { name: 'home-cross-matchday', path: '/', start: 'm2627-006', next: 'm2627-007', home: true },
@@ -21,7 +21,10 @@ const matchKitExpectations = {
     { title: '屏東野猿足球俱樂部 主場球衣', filename: 'pingtung-wild-ape-fc-home' },
   ],
   'm2627-010': { title: '屏東野猿足球俱樂部 主場球衣', filename: 'pingtung-wild-ape-fc-home' },
-  'm2627-024': { title: 'SOUTHBOYS FC 主場球衣', filename: 'southboys-fc-home' },
+  'm2627-024': [
+    { title: 'SOUTHBOYS FC 客場球衣', filename: 'southboys-fc-away' },
+    { title: '高雄香港人足球俱樂部 客場球衣', filename: 'kaohsiung-hongkongers-fc-away' },
+  ],
   'm2627-028': { title: '屏東野猿足球俱樂部 客場球衣', filename: 'pingtung-wild-ape-fc-away' },
   'm2627-021': { title: '高雄黑騎士足球隊 客場球衣', filename: 'kaohsiung-black-knights-away' },
 };

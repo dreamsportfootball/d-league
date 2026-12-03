@@ -81,8 +81,8 @@ const verifySelection = (matchId, side, expectedTeamId, expectedVariant, expecte
 };
 verifySelection('m2627-019', 'home', 't_kuromi_2026', 'home', '#002b4e');
 verifySelection('m2627-019', 'away', 't_chiayi_235_2026', 'home', '#8fa8b8');
-verifySelection('m2627-024', 'home', 't_southboys_2026', 'home', '#026531');
-verifySelection('m2627-024', 'away', 't_kaohsiung_hk_2026', 'home', '#111111', '#f2d600');
+verifySelection('m2627-024', 'home', 't_southboys_2026', 'away', '#ffffff');
+verifySelection('m2627-024', 'away', 't_kaohsiung_hk_2026', 'away', '#111111');
 verifySelection('m2627-006', 'home', 't_southboys_2026', 'away', '#ffffff');
 verifySelection('m2627-006', 'away', 't_pingtung_wild_ape_2026', 'home', '#563e92');
 const fallback = getMatchTeamKitPresentation({

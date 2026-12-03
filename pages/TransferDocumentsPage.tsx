@@ -88,23 +88,25 @@ const TransferDocumentsPage: React.FC = () => {
             <h2 id="transfer-window" className="text-xl font-black md:text-2xl">轉會期間</h2>
             <span className="font-display text-sm font-semibold tabular-nums text-neutral-500">2027</span>
           </div>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4">
+          <div className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 md:gap-4">
             {transferWindows.map(item=>{
               const status = windowStatus(today, item.start, item.end);
+              const detailParts = status.detail.split(/(\d+)/);
               return (
-              <article key={item.league} className="overflow-hidden rounded-xl border border-neutral-300 bg-transparent text-brand-black">
-                <div className="px-4 py-4 md:px-6 md:py-5">
-                  <div className="flex items-center justify-between gap-3">
-                    <p className="font-display text-xl font-bold tracking-wide md:text-2xl">{item.league}</p>
-                    <span className={`inline-flex items-center gap-1.5 text-xs font-medium ${status.open?'text-green-700':'text-neutral-500'}`}><span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${status.open?'bg-green-600':'bg-neutral-400'}`} />{status.label}</span>
+                <article key={item.league} className="min-w-0 overflow-hidden rounded-xl border border-neutral-200 bg-transparent text-brand-black">
+                  <div className="px-4 py-4 md:px-5 md:py-5">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="font-display text-base font-semibold leading-5 tracking-[0.08em]">{item.league}</p>
+                      <span className={`inline-flex shrink-0 items-center gap-1.5 text-[11px] font-medium leading-4 ${status.open?'text-green-700':'text-neutral-500'}`}><span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${status.open?'bg-green-600':'bg-neutral-400'}`} />{status.label}</span>
+                    </div>
+                    <p className="mt-4 text-xs font-normal leading-5 text-neutral-500">轉會申請期間</p>
+                    <p className="mt-1 font-display text-[34px] font-semibold leading-none tracking-tight tabular-nums min-[480px]:text-[28px] md:text-[38px]">{item.dates.split(" – ")[0]}<span className="mx-1 font-normal text-brand-black">–</span>{item.dates.split(" – ")[1]}</p>
+                    <p className="mt-2 text-xs font-normal leading-5 tabular-nums text-neutral-500">{detailParts.map((part,index)=>/^\d+$/.test(part)?<span key={index} className="font-bold text-brand-blue">{part}</span>:part)}</p>
                   </div>
-                  <p className="mt-2 font-display text-[clamp(1.85rem,8vw,3rem)] font-bold leading-none tracking-tight tabular-nums">{item.dates}</p>
-                  <p className="mt-2 text-xs tabular-nums text-neutral-500 md:text-sm">{status.detail}</p>
-                </div>
-                <div className="flex items-center justify-between gap-2 border-t border-neutral-200 px-4 py-2.5 text-sm text-neutral-600 md:px-6">
-                  <span>核准後生效日</span><strong className="font-display text-lg font-bold tabular-nums text-brand-black">{item.effective}</strong>
-                </div>
-              </article>
+                  <div className="flex items-center justify-between gap-2 border-t border-neutral-200 px-4 py-3 md:px-5">
+                    <span className="text-xs font-normal text-neutral-500">核准後生效日</span><span className="font-display text-base font-semibold tabular-nums text-brand-black">{item.effective}</span>
+                  </div>
+                </article>
               );
             })}
           </div>

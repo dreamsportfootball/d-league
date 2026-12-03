@@ -2,13 +2,10 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Camera } from 'lucide-react';
 import { assetUrl } from '../services/seasonData';
 
-const carouselImages = [
-  { id: 1, src: assetUrl("assets/media/2026-27/matchday-2026-11-15-action-692541082.jpg"), alt: "L1/L2 第 2 輪" },
-  { id: 2, src: assetUrl("assets/media/2026-27/m2627-016-report-landscape.jpg"), alt: "L3 第 2 輪" },
-  { id: 3, src: assetUrl("assets/media/2026-27/m2627-002.jpg"), alt: "L1 第 1 輪｜KUROMI vs 阿蓮FC" },
-  { id: 4, src: assetUrl("assets/media/2026-27/m2627-003.jpg"), alt: "L1 第 1 輪｜嘉義 235 FC vs 高雄黑騎士足球隊" },
-  { id: 5, src: assetUrl("assets/media/2026-27/m2627-006.jpg"), alt: "L2 第 1 輪｜SOUTHBOYS FC vs 屏東野猿足球俱樂部" },
-];
+const carouselImages = [1, 2, 3, 4, 5].map((id) => ({
+  id,
+  src: assetUrl(`assets/carousel/slide-${id}.jpg`),
+}));
 
 const PhotoCarousel: React.FC = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -121,7 +118,7 @@ const PhotoCarousel: React.FC = () => {
                 {loadedIndices.has(index) && (
                   <img
                     src={image.src}
-                    alt={image.alt}
+                    alt={`賽事精選圖片 ${image.id}`}
                     className="relative z-10 h-full w-full object-cover"
                     loading="lazy"
                     decoding="async"

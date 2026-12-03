@@ -96,15 +96,15 @@ const TransferDocumentsPage: React.FC = () => {
                 <article key={item.league} className="min-w-0 overflow-hidden rounded-xl border border-neutral-200 bg-transparent text-brand-black">
                   <div className="px-4 py-4 md:px-5 md:py-5">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-sm font-semibold leading-5 tracking-wide">{item.league}</p>
-                      <span className={`inline-flex shrink-0 items-center gap-1.5 text-[11px] font-normal leading-4 ${status.open?'text-green-700':'text-neutral-500'}`}><span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${status.open?'bg-green-600':'bg-neutral-400'}`} />{status.label}</span>
+                      <p className="font-display text-base font-semibold leading-5 tracking-[0.08em]">{item.league}</p>
+                      <span className={`inline-flex shrink-0 items-center gap-1.5 text-[11px] font-medium leading-4 ${status.open?'text-green-700':'text-neutral-500'}`}><span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${status.open?'bg-green-600':'bg-neutral-400'}`} />{status.label}</span>
                     </div>
                     <p className="mt-4 text-xs font-normal leading-5 text-neutral-500">轉會申請期間</p>
-                    <p className="mt-0.5 text-[26px] font-medium leading-tight tracking-tight tabular-nums">{item.dates}</p>
-                    <p className="mt-2 text-xs font-normal leading-5 tabular-nums text-neutral-500">{detailParts.map((part,index)=>/^\d+$/.test(part)?<span key={index} className="font-medium text-brand-black">{part}</span>:part)}</p>
+                    <p className="mt-1 font-display text-[34px] font-semibold leading-none tracking-tight tabular-nums min-[480px]:text-[28px] md:text-[38px]">{item.dates.split(" – ")[0]}<span className="mx-1 font-normal text-neutral-400">–</span>{item.dates.split(" – ")[1]}</p>
+                    <p className="mt-2 text-xs font-normal leading-5 tabular-nums text-neutral-500">{detailParts.map((part,index)=>/^\d+$/.test(part)?<span key={index} className="font-semibold text-brand-black">{part}</span>:part)}</p>
                   </div>
                   <div className="flex items-center justify-between gap-2 border-t border-neutral-200 px-4 py-3 md:px-5">
-                    <span className="text-xs font-normal text-neutral-500">核准後生效日</span><span className="text-sm font-medium tabular-nums text-brand-black">{item.effective}</span>
+                    <span className="text-xs font-normal text-neutral-500">核准後生效日</span><span className="font-display text-base font-semibold tabular-nums text-brand-black">{item.effective}</span>
                   </div>
                 </article>
               );

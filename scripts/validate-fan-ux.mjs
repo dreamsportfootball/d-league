@@ -188,24 +188,61 @@ for (const width of widths) {
     }
     const matchLink = spotlight.locator('a[href*="?match="]').first();
     await matchLink.waitFor({ state: 'visible' });
-    // Playwright click() scrolls off-screen elements into view. Capture the
-    // position after that scroll, otherwise the test reports a false failure.
-    await matchLink.scrollIntoViewIfNeeded();
-    const scrollBeforeMatch = await page.evaluate(() => window.scrollY);
-    await matchLink.click();
     const homeDialog = page.locator('[role="dialog"][aria-labelledby="match-dialog-title"]');
-    await homeDialog.waitFor({ state: 'visible' });
-    if (!new URL(page.url()).hash.startsWith('#/?match=')) {
-      throw new Error('followed team match unexpectedly navigated away from homepage');
-    }
-    await homeDialog.getByRole('button', { name: '關閉', exact: true }).click();
-    await homeDialog.waitFor({ state: 'hidden' });
-    if (new URL(page.url()).hash !== '#/' ||
-        Math.abs(await page.evaluate(() => window.scrollY) - scrollBeforeMatch) > 3) {
-      throw new Error('closing followed match did not restore homepage and scroll');
-    }
-    if (await page.evaluate(() => document.body.style.overflow) === 'hidden') {
-      throw new Error('closing followed match left background locked');
+
+    // Keep the link inside the viewport at two deliberate offsets. A locator that
+    // silently scrolls a target back into view could otherwise hide a scroll jump.
+    const getHomeMatchPosition = () => matchLink.evaluate((link) => ({
+      y: window.scrollY,
+      top: link.getBoundingClientRect().top,
+    }));
+    for (const [fraction, closeWithEscape] of [[0.25, false], [0.65, true]]) {
+      const target = await matchLink.evaluate((link, fraction) => {
+        const rect = link.getBoundingClientRect();
+        const top = Math.floor(window.innerHeight * fraction);
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const y = Math.max(0, Math.min(max, window.scrollY + rect.top - top));
+        window.scrollTo({ top: y, behavior: 'instant' });
+        return y;
+      }, fraction);
+      await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      const before = await getHomeMatchPosition();
+      if (Math.abs(before.y - target) > 3) {
+        throw new Error('homepage pulled the viewport away from the followed match before it could open');
+      }
+
+      const triggerBounds = await matchLink.boundingBox();
+      if (!triggerBounds) throw new Error('followed match link is outside the viewport');
+      await page.mouse.click(triggerBounds.x + triggerBounds.width / 2, triggerBounds.y + triggerBounds.height / 2);
+      await homeDialog.waitFor({ state: 'visible' });
+      if (!new URL(page.url()).hash.startsWith('#/?match=') ||
+          Math.abs(await page.evaluate(() => window.scrollY) - before.y) > 3) {
+        throw new Error('opening followed match did not keep the homepage viewport');
+      }
+
+      const close = homeDialog.getByRole('button', { name: '關閉', exact: true });
+      await page.waitForFunction(() => document.activeElement?.getAttribute('aria-label') === '關閉');
+      if (closeWithEscape) {
+        await page.keyboard.press('Escape');
+      } else {
+        const closeBounds = await close.boundingBox();
+        if (!closeBounds) throw new Error('match close button is outside the viewport');
+        await page.mouse.click(closeBounds.x + closeBounds.width / 2, closeBounds.y + closeBounds.height / 2);
+      }
+      await homeDialog.waitFor({ state: 'hidden' });
+      await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      const after = await getHomeMatchPosition();
+      if (new URL(page.url()).hash !== '#/' ||
+          Math.abs(after.y - before.y) > 3 || Math.abs(after.top - before.top) > 3) {
+        throw new Error('closing followed match did not restore the exact homepage position');
+      }
+      if (!await matchLink.evaluate((link) => link === document.activeElement)) {
+        throw new Error('closing followed match did not return keyboard focus to its link');
+      }
+      if (await page.evaluate(() => document.body.style.overflow === 'hidden' ||
+          document.documentElement.style.overflow === 'hidden')) {
+        throw new Error('closing followed match left background locked');
+      }
     }
 
     await spotlight.getByRole('button', { name: /^取消追蹤/ }).first().click();

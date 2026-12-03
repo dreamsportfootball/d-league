@@ -324,6 +324,9 @@ const ScrollMemory: React.FC = () => {
 
       // Harden the source history entry synchronously before React Router can change location.
       writeScrollPosition(storageLocationKey, window.scrollY);
+      // A fixed/sticky result (e.g. global search) is not a document scroll anchor.
+      // Save the page's offset without remembering the overlay's viewport coordinates.
+      if (isInsideViewportPinnedContainer(anchor)) return;
       writeScrollAnchor(storageLocationKey, {
         ariaLabel,
         viewportTop: anchor.getBoundingClientRect().top,
@@ -418,6 +421,15 @@ const ScrollMemory: React.FC = () => {
     const restore = () => {
       if (cancelled) return;
       attempts += 1;
+
+      if (savedPosition === 0 && savedAnchor === null) {
+        // The document top is reachable before lazy sections load. Restore it once,
+        // rather than fighting real focus/scroll changes while a visitor opens a match.
+        if (window.scrollY > SCROLL_RESTORE_TOLERANCE_PX) {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+        return;
+      }
 
       if (savedPosition !== null || savedAnchor !== null) {
         startSavedPositionRestoration();

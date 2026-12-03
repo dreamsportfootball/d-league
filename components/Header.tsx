@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ChevronDown, Menu, Search, X } from 'lucide-react';
+import { ChevronDown, ChevronDown20, Menu, Search, X } from './MasterIcons';
 import { Link, useLocation } from 'react-router-dom';
 import { SHOW_REGISTRATION_NAV } from '../config/siteConfig';
 import { useModalScrollLock } from '../hooks/useModalScrollLock';
@@ -317,7 +317,7 @@ const Header: React.FC = () => {
                         }`}
                       >
                         {item.name}
-                        <ChevronDown
+                        <ChevronDown20
                           className={`h-5 w-5 transition-transform ${expanded ? 'rotate-180' : ''}`}
                         />
                       </button>

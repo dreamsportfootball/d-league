@@ -1,5 +1,5 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { Check, ChevronDown } from 'lucide-react';
+import { Check, ChevronDown } from './MasterIcons';
 import { useSeason } from '../hooks/useSeason';
 import type { SeasonId } from '../types/season';
 

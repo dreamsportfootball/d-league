@@ -122,8 +122,9 @@ const MATCH_TEAM_KIT_VARIANTS: Partial<
       t_chiayi_235_2026: 'home',
     },
     'm2627-024': {
-      // Organizer-approved color separation: 2026-12-06 L2 SOUTHBOYS vs Kaohsiung Hongkongers: yellow-black home.
-      t_kaohsiung_hk_2026: 'home',
+      // Organizer-approved: 2026-12-06 L2 SOUTHBOYS white away vs Kaohsiung Hongkongers black away.
+      t_southboys_2026: 'away',
+      t_kaohsiung_hk_2026: 'away',
     },
     'm2627-025': {
       // Organizer-approved color separation: 2026-12-13 L3 Holy Knights vs SF: SF pink home.

@@ -774,5 +774,129 @@
       "type": "GOAL",
       "team": "AWAY"
     }
+  ],
+  "m2627-019": [
+    {
+      "id": "m2627-019-1",
+      "minute": 17,
+      "player": "傅韋達",
+      "playerId": "c23526-15",
+      "type": "GOAL",
+      "team": "AWAY"
+    },
+    {
+      "id": "m2627-019-2",
+      "minute": 27,
+      "player": "翁吉韡",
+      "playerId": "ku26-14",
+      "type": "YELLOW_CARD",
+      "team": "HOME"
+    },
+    {
+      "id": "m2627-019-3",
+      "minute": 32,
+      "player": "傅韋達",
+      "playerId": "c23526-15",
+      "type": "GOAL",
+      "team": "AWAY"
+    },
+    {
+      "id": "m2627-019-4",
+      "minute": 39,
+      "player": "顏世淙",
+      "playerId": "ku26-08",
+      "type": "GOAL",
+      "team": "HOME"
+    }
+  ],
+  "m2627-020": [
+    {
+      "id": "m2627-020-1",
+      "minute": 2,
+      "player": "陳楊青澔",
+      "playerId": "al26-08",
+      "type": "GOAL",
+      "team": "HOME"
+    },
+    {
+      "id": "m2627-020-2",
+      "minute": 4,
+      "player": "譚敬耀",
+      "playerId": "te26-12",
+      "type": "GOAL",
+      "team": "AWAY"
+    },
+    {
+      "id": "m2627-020-3",
+      "minute": 8,
+      "player": "林冠亨",
+      "playerId": "al26-05",
+      "type": "GOAL",
+      "team": "HOME"
+    },
+    {
+      "id": "m2627-020-4",
+      "minute": 13,
+      "player": "何柏緯",
+      "playerId": "al26-02",
+      "type": "GOAL",
+      "team": "HOME"
+    },
+    {
+      "id": "m2627-020-5",
+      "minute": 15,
+      "player": "王柏叡",
+      "playerId": "al26-11",
+      "type": "GOAL",
+      "team": "HOME"
+    },
+    {
+      "id": "m2627-020-6",
+      "minute": 23,
+      "player": "林冠亨",
+      "playerId": "al26-05",
+      "type": "GOAL",
+      "team": "HOME"
+    },
+    {
+      "id": "m2627-020-7",
+      "minute": 25,
+      "player": "林冠亨",
+      "playerId": "al26-05",
+      "type": "GOAL",
+      "team": "HOME"
+    },
+    {
+      "id": "m2627-020-8",
+      "minute": 27,
+      "player": "林冠亨",
+      "playerId": "al26-05",
+      "type": "GOAL",
+      "team": "HOME"
+    },
+    {
+      "id": "m2627-020-9",
+      "minute": 35,
+      "player": "蕭貽陽",
+      "playerId": "te26-05",
+      "type": "GOAL",
+      "team": "AWAY"
+    },
+    {
+      "id": "m2627-020-10",
+      "minute": 39,
+      "player": "劉宗瑋",
+      "playerId": "te26-03",
+      "type": "GOAL",
+      "team": "AWAY"
+    },
+    {
+      "id": "m2627-020-11",
+      "minute": 40,
+      "player": "陳楊青澔",
+      "playerId": "al26-08",
+      "type": "GOAL",
+      "team": "HOME"
+    }
   ]
 }

@@ -950,5 +950,105 @@
       "type": "GOAL",
       "team": "HOME"
     }
+  ],
+  "m2627-023": [
+    {
+      "id": "m2627-023-1",
+      "minute": 4,
+      "player": "蔡孟宏",
+      "playerId": "tq26-16",
+      "type": "GOAL",
+      "team": "AWAY"
+    },
+    {
+      "id": "m2627-023-2",
+      "minute": 7,
+      "player": "戴子謙",
+      "playerId": "tq26-17",
+      "type": "GOAL",
+      "team": "AWAY"
+    },
+    {
+      "id": "m2627-023-3",
+      "minute": 11,
+      "player": "戴子謙",
+      "playerId": "tq26-17",
+      "type": "GOAL",
+      "team": "AWAY"
+    },
+    {
+      "id": "m2627-023-4",
+      "minute": 23,
+      "player": "黃震浩",
+      "playerId": "pwa26-19",
+      "type": "GOAL",
+      "team": "HOME"
+    }
+  ],
+  "m2627-024": [
+    {
+      "id": "m2627-024-1",
+      "minute": 5,
+      "player": "阮文南",
+      "playerId": "khk26-05",
+      "type": "GOAL",
+      "team": "AWAY"
+    },
+    {
+      "id": "m2627-024-2",
+      "minute": 13,
+      "player": "陳宇翔",
+      "playerId": "khk26-11",
+      "type": "GOAL",
+      "team": "AWAY"
+    },
+    {
+      "id": "m2627-024-3",
+      "minute": 20,
+      "player": "阮文南",
+      "playerId": "khk26-05",
+      "type": "GOAL",
+      "team": "AWAY"
+    },
+    {
+      "id": "m2627-024-4",
+      "minute": 31,
+      "player": "阮文南",
+      "playerId": "khk26-05",
+      "type": "GOAL",
+      "team": "AWAY"
+    },
+    {
+      "id": "m2627-024-5",
+      "minute": 33,
+      "player": "阮文南",
+      "playerId": "khk26-05",
+      "type": "GOAL",
+      "team": "AWAY"
+    },
+    {
+      "id": "m2627-024-6",
+      "minute": 34,
+      "player": "立嘉",
+      "playerId": "sb26-14",
+      "type": "GOAL",
+      "team": "HOME"
+    },
+    {
+      "id": "m2627-024-7",
+      "minute": 37,
+      "player": "阮文南",
+      "playerId": "khk26-05",
+      "type": "GOAL",
+      "team": "AWAY"
+    },
+    {
+      "id": "m2627-024-8",
+      "minute": 39,
+      "player": "葛大瑋",
+      "playerId": "khk26-01",
+      "type": "GOAL",
+      "team": "AWAY"
+    }
   ]
 }

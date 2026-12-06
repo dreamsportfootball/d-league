@@ -898,5 +898,57 @@
       "type": "GOAL",
       "team": "HOME"
     }
+  ],
+  "m2627-021": [
+    {
+      "id": "m2627-021-1",
+      "minute": 2,
+      "player": "楊俊雄",
+      "playerId": "ch26-10",
+      "type": "GOAL",
+      "team": "HOME"
+    },
+    {
+      "id": "m2627-021-2",
+      "minute": 32,
+      "player": "洪品宇",
+      "playerId": "ch26-12",
+      "type": "GOAL",
+      "team": "HOME"
+    }
+  ],
+  "m2627-022": [
+    {
+      "id": "m2627-022-1",
+      "minute": 10,
+      "player": "林郁任",
+      "playerId": "ka26-41",
+      "type": "GOAL",
+      "team": "HOME"
+    },
+    {
+      "id": "m2627-022-2",
+      "minute": 18,
+      "player": "侯奕賢",
+      "playerId": "ka26-40",
+      "type": "GOAL",
+      "team": "HOME"
+    },
+    {
+      "id": "m2627-022-3",
+      "minute": 31,
+      "player": "侯奕賢",
+      "playerId": "ka26-40",
+      "type": "GOAL",
+      "team": "HOME"
+    },
+    {
+      "id": "m2627-022-4",
+      "minute": 39,
+      "player": "劉力瑋",
+      "playerId": "ka26-01",
+      "type": "GOAL",
+      "team": "HOME"
+    }
   ]
 }

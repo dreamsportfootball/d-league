@@ -380,6 +380,9 @@
     "league": "L2",
     "videoUrls": {
       "firstHalf": "https://youtu.be/gC90YRANZuE"
+    },
+    "videoUnavailableReasons": {
+      "secondHalf": "因攝影設備鏡頭受損，未能錄影"
     }
   },
   {

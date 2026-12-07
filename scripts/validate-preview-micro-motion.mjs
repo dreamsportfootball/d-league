@@ -49,6 +49,12 @@ try {
       await menu.getByRole('menuitemradio').last().click();
       await menu.waitFor({ state: 'hidden' });
 
+      if (width < 768) {
+        // A selected league may have no fixtures on the next matchday.
+        await trigger.click();
+        await menu.getByRole('menuitemradio').first().click();
+        await menu.waitFor({ state: 'hidden' });
+      }
       const row = page.locator('button[data-analytics-event="match_open"]:visible').first();
       await row.waitFor({ state: 'visible' });
       if (!(await row.getAttribute('class'))?.includes('dleague-motion-match-row')) {
@@ -81,7 +87,7 @@ try {
         throw new Error('Homepage horizontal overflow: ' + JSON.stringify(dims));
       }
       if (errors.length) throw new Error('Page errors: ' + errors.join(' | '));
-      console.log('[micro-motion] PASS ' + label + ' (no matchday explorer, controls operational)');
+      console.log('[micro-motion] PASS ' + label + ' (legacy explorer absent, controls operational)');
     } catch (error) {
       failures.push(label + ': ' + error.message);
       console.error('[micro-motion] FAIL ' + label + ': ' + error.message);

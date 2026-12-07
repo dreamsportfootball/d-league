@@ -320,6 +320,18 @@ for (const season of seasons) {
         if (!validExternalUrl(url)) fail(`${season} match ${match.id}: invalid ${key} video URL`);
       }
     }
+    if (match.videoUnavailableReasons !== undefined) {
+      const reasons = match.videoUnavailableReasons;
+      if (!reasons || typeof reasons !== 'object' || Array.isArray(reasons)) {
+        fail(`${season} match ${match.id}: videoUnavailableReasons must be an object`);
+      }
+      for (const [key, reason] of Object.entries(reasons)) {
+        if (!['firstHalf', 'secondHalf'].includes(key) || typeof reason !== 'string' || !reason.trim()) {
+          fail(`${season} match ${match.id}: invalid video unavailable reason`);
+        }
+        if (match.videoUrls?.[key]) fail(`${season} match ${match.id}: ${key} has both a video and an unavailable reason`);
+      }
+    }
     if (match.albumId !== undefined && !albumIds.has(match.albumId)) {
       fail(`${season} match ${match.id}: unknown albumId ${match.albumId}`);
     }

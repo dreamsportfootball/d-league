@@ -44,6 +44,8 @@ export interface Match {
   /** Goals in the final score whose scorer/timestamp is still unconfirmed; excludes individual stats. */
   unattributedGoals?: Partial<Record<'HOME' | 'AWAY', number>>;
   videoUrls?: MatchVideoUrls;
+  /** Confirmed reasons that individual halves have no recording. */
+  videoUnavailableReasons?: Partial<Record<keyof MatchVideoUrls, string>>;
   videoUrl?: string;
   /** Source and context for footage credited in the match media section. */
   videoSourceNote?: string;

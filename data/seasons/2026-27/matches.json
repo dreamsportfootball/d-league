@@ -331,6 +331,9 @@
     "league": "L1",
     "videoUrls": {
       "firstHalf": "https://youtu.be/f6C_A_USeMc"
+    },
+    "videoUnavailableReasons": {
+      "secondHalf": "因攝影設備鏡頭受損，未能錄影"
     }
   },
   {
@@ -345,6 +348,9 @@
     "league": "L1",
     "videoUrls": {
       "secondHalf": "https://youtu.be/XA1ygfHMoHo"
+    },
+    "videoUnavailableReasons": {
+      "firstHalf": "因攝影設備鏡頭受損，未能錄影"
     }
   },
   {

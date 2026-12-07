@@ -236,8 +236,8 @@ const MatchDialog: React.FC<MatchDialogProps> = ({
     detailUrl: matchPermalink,
   });
   const halfVideos = [
-    { label: '上半場', url: match.videoUrls?.firstHalf },
-    { label: '下半場', url: match.videoUrls?.secondHalf },
+    { label: '上半場', url: match.videoUrls?.firstHalf, unavailableReason: match.videoUnavailableReasons?.firstHalf },
+    { label: '下半場', url: match.videoUrls?.secondHalf, unavailableReason: match.videoUnavailableReasons?.secondHalf },
   ];
   const hasSplitVideo = halfVideos.some((item) => Boolean(item.url));
 
@@ -460,12 +460,12 @@ const MatchDialog: React.FC<MatchDialogProps> = ({
               </div>
 
               <div className="divide-y divide-neutral-100 border-y border-neutral-100">
-                {halfVideos.map(({ label, url }) => url ? (
+                {halfVideos.map(({ label, url, unavailableReason }) => url ? (
                   <MatchVideoPlayer key={label} label={label} url={url} sourceNote={label === '上半場' ? match.videoSourceNote : undefined} />
                 ) : (
                   <div key={label} className="flex min-h-12 items-center justify-between gap-4 py-3 text-sm font-bold text-neutral-500">
                     <span>{label}</span>
-                    <span className="shrink-0 text-xs font-medium text-neutral-400">影片整理中</span>
+                    <span className="min-w-0 text-right text-xs font-medium text-neutral-400">{unavailableReason ?? '影片整理中'}</span>
                   </div>
                 ))}
                 {match.videoUrl && !hasSplitVideo && (

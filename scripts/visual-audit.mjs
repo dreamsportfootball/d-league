@@ -558,6 +558,9 @@ const auditInteractiveCase = async (testCase) => {
         afterEscape.htmlOverflow !== 'hidden';
       albumScrollLockDetails = { beforeScroll, lock, duringScroll, afterClose, afterEscape };
     } else {
+      if (testCase.name === 'schedule-mobile-filter') {
+        await page.getByRole('button', { name: '完整賽程／賽季', exact: true }).click();
+      }
       await page.getByRole('button', { name: /篩選|更改賽季|開啟.*篩選|選擇.*賽季|過往賽季/i }).first().click();
     }
 

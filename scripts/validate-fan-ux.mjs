@@ -302,10 +302,12 @@ for (const width of widths) {
       const team = matchday.getByLabel('球隊');
       await team.selectOption(first.homeTeamId);
       const row = matchday.locator('[data-matchday-row]');
-      if (await row.count() !== 1 || await row.getAttribute('data-analytics-label') !== first.id) throw new Error('Matchday team filter mismatch');
-      await row.scrollIntoViewIfNeeded();
+      const expectedIds = sorted.filter(m => dayKey(m.timestamp) === dayKey(first.timestamp) && (m.homeTeamId === first.homeTeamId || m.awayTeamId === first.homeTeamId)).map(m => m.id);
+      const actualIds = await row.evaluateAll(elements => elements.map(e => e.getAttribute('data-analytics-label')));
+      if (JSON.stringify(actualIds) !== JSON.stringify(expectedIds)) throw new Error('Matchday team filter mismatch');
+      await row.first().scrollIntoViewIfNeeded();
       const before = await page.evaluate(() => window.scrollY);
-      await row.click();
+      await row.first().click();
       const detail = page.locator('[role="dialog"][aria-labelledby="match-dialog-title"]');
       await detail.waitFor({state:'visible'});
       await detail.getByRole('button',{name:'關閉',exact:true}).click();

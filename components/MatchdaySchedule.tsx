@@ -34,7 +34,7 @@ const Kit = ({team, match, side}: {team: SeasonTeam; match: Match; side: 'home' 
   </span>;
 };
 
-const MatchdaySchedule: React.FC<Props> = ({matches, teamMap, league, onClearLeague, onMatchClick}) => {
+const MatchdaySchedule = ({matches, teamMap, league, onClearLeague, onMatchClick}: Props) => {
   const dates = useMemo(() => [...new Set(matches.map(m => formatTaipeiDateKey(m.timestamp)).filter(Boolean))].sort(), [matches]);
   const [filters, setFilters] = useState<Filters>(() => {
     const initial: Filters = {date: defaultMatchday(matches), team: 'ALL'};
@@ -49,7 +49,7 @@ const MatchdaySchedule: React.FC<Props> = ({matches, teamMap, league, onClearLea
   const date = dates.includes(filters.date) ? filters.date : defaultMatchday(matches);
   const index = dates.indexOf(date);
   const day = useMemo(() => matches.filter(m => formatTaipeiDateKey(m.timestamp) === date).sort((a,b) => Date.parse(a.timestamp)-Date.parse(b.timestamp)), [date, matches]);
-  const teams = useMemo(() => Object.values(teamMap).filter(t => league === 'ALL' || t.leagueId === league).sort((a,b) => a.name.localeCompare(b.name, 'zh-TW')), [teamMap, league]);
+  const teams = useMemo(() => Object.values<SeasonTeam>(teamMap).filter(t => league === 'ALL' || t.leagueId === league).sort((a,b) => a.name.localeCompare(b.name, 'zh-TW')), [teamMap, league]);
   const team = teams.some(t => t.id === filters.team) ? filters.team : 'ALL';
   useEffect(() => {
     if (team !== filters.team) setFilters(f => ({...f, team}));

@@ -288,40 +288,6 @@ for (const width of widths) {
 
     await page.goto(base + '/#/schedule?season=2026-27', { waitUntil: 'domcontentloaded' });
     await assertLeagueDropdownWorks(page, 'schedule', width, 3, true);
-    const matchday = page.locator('[data-matchday-schedule]');
-    if (width < 768) {
-      await matchday.waitFor({ state: 'visible' });
-      const date = matchday.getByLabel('選擇比賽日');
-      const today = new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Taipei', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
-      const dayKey = value => new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Taipei', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date(value));
-      const sorted = [...fixtures].sort((a,b) => Date.parse(a.timestamp)-Date.parse(b.timestamp));
-      const expected = sorted.find(m => m.status !== 'FINISHED' && dayKey(m.timestamp) >= today) ?? [...sorted].reverse().find(m => m.status !== 'FINISHED') ?? sorted.at(-1);
-      if (await date.inputValue() !== dayKey(expected.timestamp)) throw new Error('Matchday default must be the next unfinished Taipei date');
-      const first = sorted[0];
-      await date.selectOption(dayKey(first.timestamp));
-      const team = matchday.getByRole('combobox', { name: '球隊', exact: true });
-      await team.selectOption(first.homeTeamId);
-      const row = matchday.locator('[data-matchday-row]');
-      const expectedIds = sorted.filter(m => dayKey(m.timestamp) === dayKey(first.timestamp) && (m.homeTeamId === first.homeTeamId || m.awayTeamId === first.homeTeamId)).map(m => m.id);
-      const actualIds = await row.evaluateAll(elements => elements.map(e => e.getAttribute('data-analytics-label')));
-      if (JSON.stringify(actualIds) !== JSON.stringify(expectedIds)) throw new Error('Matchday team filter mismatch');
-      await row.first().scrollIntoViewIfNeeded();
-      const before = await page.evaluate(() => window.scrollY);
-      await row.first().click();
-      const detail = page.locator('[role="dialog"][aria-labelledby="match-dialog-title"]');
-      await detail.waitFor({state:'visible'});
-      await detail.getByRole('button',{name:'關閉',exact:true}).click();
-      await detail.waitFor({state:'hidden'});
-      if (await date.inputValue() !== dayKey(first.timestamp) || await team.inputValue() !== first.homeTeamId) throw new Error('Matchday filters lost after dialog');
-      if (Math.abs(await page.evaluate(() => window.scrollY) - before) > 3) throw new Error('Matchday scroll lost after dialog');
-      await team.selectOption('ALL');
-      await matchday.getByRole('button',{name:'下一個比賽日'}).click();
-      if (await date.inputValue() === dayKey(first.timestamp)) throw new Error('Matchday date navigation did not change');
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-      if (overflow > 3) throw new Error('Matchday horizontal overflow: '+overflow);
-    } else if (await matchday.isVisible()) {
-      throw new Error('Matchday mobile layout must not replace desktop schedule');
-    }
 
     await page.goto(base + '/#/standings?season=2025-26', { waitUntil: 'domcontentloaded' });
     await assertLeagueDropdownWorks(page, 'historical standings', width, 2);

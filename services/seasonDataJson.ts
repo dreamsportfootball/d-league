@@ -104,7 +104,7 @@ const makeData = (
     teamMap: Object.fromEntries(teams.map((team) => [team.id, team])),
     players,
     playerImages: Object.fromEntries(Object.entries(imagesInput).map(([name, path]) => [name, assetUrl(path)])),
-    matches: matches.map((match) => ({ ...match, venue: match.venue?.trim() || MATCH_VENUE_NAME })),
+    matches: matches.map((match) => ({ ...match, venue: MATCH_VENUE_NAME })),
     matchEvents,
     disciplineDecisions,
     lineups,

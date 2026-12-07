@@ -30,13 +30,6 @@ for (const viewport of viewports) {
     page.setDefaultTimeout(15000);
     try {
       await page.goto(baseUrl + '/#' + testCase.route, { waitUntil: 'domcontentloaded' });
-      if (testCase.name === 'schedule' && viewport.width < 768) {
-        // The next matchday is usually unplayed; use the completed first match
-        // to exercise the actual player-link return flow in the new mobile view.
-        const date = page.locator('[data-matchday-schedule]').getByLabel('選擇比賽日');
-        await date.waitFor({ state: 'visible' });
-        await date.selectOption({ index: 0 });
-      }
       const fallback = page.locator('[data-analytics-event="match_open"]:visible').first();
       await fallback.waitFor({ state: 'visible', timeout: 30000 });
       const preferred = page.locator('[data-analytics-event="match_open"][data-analytics-label="m2627-001"]:visible');

@@ -362,7 +362,11 @@
     "awayScore": 0,
     "status": "FINISHED",
     "timestamp": "2026-12-06T13:15:00+08:00",
-    "league": "L2"
+    "league": "L2",
+    "videoUrls": {
+      "firstHalf": "https://youtu.be/luxdu2gg2Ao",
+      "secondHalf": "https://youtu.be/Qqsn3VASi6o"
+    }
   },
   {
     "id": "m2627-023",
@@ -373,7 +377,13 @@
     "awayScore": 3,
     "status": "FINISHED",
     "timestamp": "2026-12-06T14:15:00+08:00",
-    "league": "L2"
+    "league": "L2",
+    "videoUrls": {
+      "firstHalf": "https://youtu.be/gC90YRANZuE"
+    },
+    "videoUnavailableReasons": {
+      "secondHalf": "因攝影設備鏡頭受損，未能錄影"
+    }
   },
   {
     "id": "m2627-024",
@@ -384,7 +394,11 @@
     "awayScore": 7,
     "status": "FINISHED",
     "timestamp": "2026-12-06T15:15:00+08:00",
-    "league": "L2"
+    "league": "L2",
+    "videoUrls": {
+      "firstHalf": "https://youtu.be/xTDWHn_2UPI",
+      "secondHalf": "https://youtu.be/siH9rjsuQI8"
+    }
   },
   {
     "id": "m2627-025",

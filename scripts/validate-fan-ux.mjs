@@ -299,7 +299,7 @@ for (const width of widths) {
       if (await date.inputValue() !== dayKey(expected.timestamp)) throw new Error('Matchday default must be the next unfinished Taipei date');
       const first = sorted[0];
       await date.selectOption(dayKey(first.timestamp));
-      const team = matchday.getByLabel('球隊');
+      const team = matchday.getByRole('combobox', { name: '球隊', exact: true });
       await team.selectOption(first.homeTeamId);
       const row = matchday.locator('[data-matchday-row]');
       const expectedIds = sorted.filter(m => dayKey(m.timestamp) === dayKey(first.timestamp) && (m.homeTeamId === first.homeTeamId || m.awayTeamId === first.homeTeamId)).map(m => m.id);

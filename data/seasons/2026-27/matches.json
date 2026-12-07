@@ -313,7 +313,11 @@
     "awayScore": 2,
     "status": "FINISHED",
     "timestamp": "2026-12-06T09:00:00+08:00",
-    "league": "L1"
+    "league": "L1",
+    "videoUrls": {
+      "firstHalf": "https://youtu.be/YOCn0QIqTVE",
+      "secondHalf": "https://youtu.be/soxEErMVqfU"
+    }
   },
   {
     "id": "m2627-020",
@@ -324,7 +328,10 @@
     "awayScore": 3,
     "status": "FINISHED",
     "timestamp": "2026-12-06T10:00:00+08:00",
-    "league": "L1"
+    "league": "L1",
+    "videoUrls": {
+      "firstHalf": "https://youtu.be/f6C_A_USeMc"
+    }
   },
   {
     "id": "m2627-021",
@@ -335,7 +342,10 @@
     "awayScore": 0,
     "status": "FINISHED",
     "timestamp": "2026-12-06T11:00:00+08:00",
-    "league": "L1"
+    "league": "L1",
+    "videoUrls": {
+      "secondHalf": "https://youtu.be/XA1ygfHMoHo"
+    }
   },
   {
     "id": "m2627-022",

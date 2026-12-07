@@ -11,6 +11,7 @@ import { useSearchParams } from 'react-router-dom';
 import DataContentTransition from '../components/DataContentTransition';
 import EmptyState from '../components/EmptyState';
 import FullSchedule from '../components/FullSchedule';
+import MatchdaySchedule from '../components/MatchdaySchedule';
 import LeagueTabs from '../components/LeagueTabs';
 import MatchDialog from '../components/MatchDialog';
 import SeasonPageHeader from '../components/SeasonPageHeader';
@@ -87,6 +88,8 @@ const SchedulePage: React.FC = () => {
     setActiveSeason,
   } = useSeason();
   const [searchParams, setSearchParams] = useSearchParams();
+  const [mobileFullSchedule, setMobileFullSchedule] = useState(false);
+  const showMatchday = activeSeasonId === '2026-27' && !mobileFullSchedule;
   const previousSeasonIdRef = useRef(activeSeasonId);
   const desktopFilterTriggerRef = useRef<HTMLButtonElement | null>(null);
   const mobileFilterTriggerRef = useRef<HTMLButtonElement | null>(null);
@@ -519,11 +522,18 @@ const SchedulePage: React.FC = () => {
           description={<div><span>{activeSeason.displayName} 比賽、結果與事件詳情</span></div>}
         />
 
+        {activeSeasonId === '2026-27' && (
+          <div className="mb-4 flex items-center justify-between gap-3 md:hidden">
+            <span className="font-display text-sm font-black text-brand-black">{showMatchday ? '比賽日賽程' : '完整賽程'}</span>
+            <button type="button" onClick={() => setMobileFullSchedule(value => !value)} className="min-h-11 text-xs font-bold text-brand-blue">{showMatchday ? '完整賽程／賽季' : '返回比賽日'}</button>
+          </div>
+        )}
+        {showMatchday && <div className="mb-20 md:hidden"><MatchdaySchedule matches={seasonData.matches} teamMap={seasonData.teamMap} leagues={activeSeason.enabledLeagues} onMatchClick={selectMatch} /></div>}
         <button
           ref={mobileFilterTriggerRef}
           type="button"
           onClick={openMobileFilters}
-          className="mb-5 flex min-h-12 w-full items-center justify-between gap-3 py-1 text-left md:hidden"
+          className={`mb-5 min-h-12 w-full items-center justify-between gap-3 py-1 text-left md:hidden ${showMatchday ? 'hidden' : 'flex'}`}
           aria-label={`開啟賽程篩選，目前顯示 ${activeSeason.shortName} ${leagueSummary}，共 ${filteredMatches.length} 場`}
         >
           <span className="min-w-0 truncate font-display text-[13px] font-black tracking-wide text-brand-black">
@@ -577,14 +587,14 @@ const SchedulePage: React.FC = () => {
           </button>
         </div>
 
-        <LeagueTabs
+        <div className={showMatchday ? 'hidden md:block' : undefined}><LeagueTabs
           options={['ALL' as const, ...activeSeason.enabledLeagues]}
           active={filters.league}
           onChange={setQuickLeague}
           getLabel={(league) => league === 'ALL' ? '全部' : league}
-        />
+        /></div>
 
-        <DataContentTransition contentKey={activeSeasonId} className="mb-20">
+        <DataContentTransition contentKey={activeSeasonId} className={showMatchday ? "mb-20 hidden md:block" : "mb-20"}>
           {seasonData.matches.length === 0 ? (
             <EmptyState
               eyebrow="賽程狀態"

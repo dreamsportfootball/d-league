@@ -914,7 +914,8 @@
       "player": "洪品宇",
       "playerId": "ch26-12",
       "type": "GOAL",
-      "team": "HOME"
+      "team": "HOME",
+      "isPK": true
     }
   ],
   "m2627-022": [

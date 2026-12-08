@@ -1,4 +1,4 @@
-name: Fetch December 6 public album cover
+name: Retrieve official December 6 match video stills
 on:
   push:
     branches:
@@ -10,36 +10,23 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
-      - name: Retrieve one landscape photograph
-        shell: bash
+      - name: Retrieve candidate images
         run: |
           python3 -m pip install --quiet Pillow
           python3 - <<'PY'
-          import json, urllib.request, base64, io, re
-          from PIL import Image, ImageOps
-          host='https://eu.zonerama.com'
-          album='17488322'
-          def get(url):
-              return urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0','Referer':host+'/DLEAGUE/Album/'+album}),timeout=20).read()
-          page=get(host+'/DLEAGUE/Album/'+album).decode('utf-8','replace')
-          m=re.search(r'var\s+result\s*=\s*',page)
-          if not m: raise RuntimeError('Public album page does not contain visible photo list')
-          data,_=json.JSONDecoder().raw_decode(page[m.end():].lstrip())
-          photos=[p for p in data['items'] if p.get('photoId') and p.get('width',0)>p.get('height',0) and p.get('width',0)>=800]
-          for p in photos[:8]:
-              w,h=p['width'],p['height']
-              scale=min(1,1200/w)
-              url=host+'/photos/'+str(p['photoId'])+'_'+str(round(w*scale))+'x'+str(round(h*scale))+'_18.jpg'
-              try:
-                  im=Image.open(io.BytesIO(get(url))).convert('RGB')
-                  if im.width<600: continue
-                  out=io.BytesIO()
-                  ImageOps.fit(im,(1200,800)).save(out,format='JPEG',quality=80,optimize=True)
-                  print('COVER_PHOTO_ID='+str(p['photoId']))
-                  print('COVER_SOURCE='+url)
-                  encoded=base64.b64encode(out.getvalue()).decode()
-                  for i in range(0,len(encoded),2000): print('COVER_B64_CHUNK='+encoded[i:i+2000])
-                  break
-              except Exception as e: print('Photo not available:',p['photoId'],str(e))
-          else: raise RuntimeError('No available landscape photograph')
+          import urllib.request,base64,io
+          from PIL import Image,ImageOps
+          for vid in ['YOCn0QIqTVE','luxdu2gg2Ao','gC90YRANZuE','xTDWHn_2UPI']:
+              for suffix in ['maxresdefault','hqdefault']:
+                  try:
+                      url='https://i.ytimg.com/vi/'+vid+'/'+suffix+'.jpg'
+                      data=urllib.request.urlopen(url,timeout=12).read()
+                      im=Image.open(io.BytesIO(data)).convert('RGB')
+                      if im.width<400: continue
+                      out=io.BytesIO()
+                      ImageOps.fit(im,(720,480)).save(out,format='JPEG',quality=74,optimize=True)
+                      encoded=base64.b64encode(out.getvalue()).decode()
+                      for i in range(0,len(encoded),2000): print('STILL_'+vid+'='+encoded[i:i+2000])
+                      break
+                  except Exception as e: print(vid,suffix,e)
           PY

@@ -806,7 +806,8 @@
       "player": "顏世淙",
       "playerId": "ku26-08",
       "type": "GOAL",
-      "team": "HOME"
+      "team": "HOME",
+      "isPK": true
     }
   ],
   "m2627-020": [

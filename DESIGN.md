@@ -2,7 +2,7 @@
 
 D LEAGUE uses a restrained football-competition editorial system: white and near-black surfaces, brand blue for active state and hierarchy, fluorescent green only as a high-energy accent, Oswald for display moments, and Inter for interface/body copy. Data pages stay dense and scan-friendly; imagery and competition data carry the personality rather than decorative UI.
 
-> One-liner: use `Inter` for interface/body and `Oswald` for display headings, build on white/neutral surfaces with `brand-blue` as the main interactive accent and `brand-accent` as a limited highlight, keep data layouts wide and structured rather than card-heavy, preserve 44px mobile hit areas, use Lucide icons, and prefer borders/spacing/typography over gradients, glass, or decorative effects.
+> One-liner: use `Inter` for interface/body and `Oswald` for display headings, build on white/neutral surfaces with `brand-blue` as the main interactive accent and `brand-accent` as a limited highlight, keep data layouts wide and structured rather than card-heavy, preserve 44px mobile hit areas, use Master Icons Soft for migrated shared controls (retain Lucide elsewhere), and prefer borders/spacing/typography over gradients, glass, or decorative effects.
 
 The shared tokens are defined in [styles.css](styles.css). Fonts are loaded in [index.html](index.html). Representative surfaces are [components/SeasonPageHeader.tsx](components/SeasonPageHeader.tsx), [components/MatchCenter.tsx](components/MatchCenter.tsx), [components/FullSchedule.tsx](components/FullSchedule.tsx), and [pages/PlayerPage.tsx](pages/PlayerPage.tsx).
 
@@ -68,7 +68,7 @@ Use `text-pretty` on short descriptions and editorial card copy where wrapping b
 - **Season selection:** [components/SeasonSelector.tsx](components/SeasonSelector.tsx) is custom UI; do not replace it with a native `select` for the current design.
 - **Tabs:** [components/Tabs.tsx](components/Tabs.tsx) supports standard text tabs and compact controls. Data-center category tabs remain text-led.
 - **Filters:** [components/ResponsiveFilterDrawer.tsx](components/ResponsiveFilterDrawer.tsx) owns mobile/desktop data filtering.
-- **Icons:** Lucide React is the icon language. Decorative icons should be hidden from assistive technology; icon-only controls require an accessible label.
+- **Icons:** Master Icons Soft is the preferred icon language for migrated shared controls; retain Lucide in untouched components during the staged rollout. Use native 16/20/24px SVG variants from `components/MasterIcons.tsx`, preserve existing CSS size and hit areas, and keep upstream license notices. Decorative icons should be hidden from assistive technology; icon-only controls require an accessible label.
 - **Numbers:** Scores, rankings, shirt numbers, counters, and table values use `tabular-nums` where alignment matters.
 
 ## 6. Motion
@@ -88,7 +88,7 @@ Reduced-motion handling is global in [styles.css](styles.css). Interactive motio
 - [ ] Data sections use dividers/spacing before introducing new cards.
 - [ ] Mobile controls keep at least 44px hit areas and no accidental horizontal page scroll.
 - [ ] Keyboard focus is visible on interactive controls.
-- [ ] Lucide icons are used instead of Unicode/emoji controls.
+- [ ] Master Icons Soft (migrated controls) or existing Lucide icons are used instead of Unicode/emoji controls.
 - [ ] Scores and changing numeric data use `tabular-nums` where alignment matters.
 - [ ] Motion respects reduced-motion and avoids unnecessary layout movement.
 - [ ] Existing season/history behavior is not changed by purely visual work.

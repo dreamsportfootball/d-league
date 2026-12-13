@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useModalScrollLock } from '../hooks/useModalScrollLock';
-import { Check, ChevronLeft, ChevronRight, RotateCcw, X } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, X20 as X } from './MasterIcons';
 
 export interface FilterDrawerOption {
   value: string;

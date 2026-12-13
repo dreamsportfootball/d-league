@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft } from './MasterIcons';
 import { useNavigate } from 'react-router-dom';
 
 interface BackButtonProps {

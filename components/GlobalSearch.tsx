@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { CalendarDays, Search, ShieldCheck, UserRound, X } from 'lucide-react';
+import { CalendarDays, ShieldCheck, UserRound } from 'lucide-react';
+import { Search, X20 as X } from './MasterIcons';
 import { Link } from 'react-router-dom';
 import { SEASON_IDS } from '../config/siteManifest.js';
 import { useModalScrollLock } from '../hooks/useModalScrollLock';

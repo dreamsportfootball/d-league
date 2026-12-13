@@ -1122,5 +1122,55 @@
       "type": "GOAL",
       "team": "HOME"
     }
+  ],
+  "m2627-025": [
+    {
+      "id": "m2627-025-1",
+      "minute": 5,
+      "player": "謝承晉",
+      "playerId": "holy26-08",
+      "type": "GOAL",
+      "team": "HOME"
+    },
+    {
+      "id": "m2627-025-2",
+      "minute": 12,
+      "player": "謝承晉",
+      "playerId": "holy26-08",
+      "type": "GOAL",
+      "team": "HOME"
+    },
+    {
+      "id": "m2627-025-3",
+      "minute": 25,
+      "player": "蔡仲恩",
+      "playerId": "sf26-11",
+      "type": "GOAL",
+      "team": "AWAY"
+    },
+    {
+      "id": "m2627-025-4",
+      "minute": 34,
+      "player": "鄭詠翰",
+      "playerId": "sf26-18",
+      "type": "GOAL",
+      "team": "AWAY"
+    },
+    {
+      "id": "m2627-025-5",
+      "minute": 36,
+      "player": "蔡仲恩",
+      "playerId": "sf26-11",
+      "type": "GOAL",
+      "team": "AWAY"
+    },
+    {
+      "id": "m2627-025-6",
+      "minute": 40,
+      "player": "鄭詠翰",
+      "playerId": "sf26-18",
+      "type": "GOAL",
+      "team": "AWAY"
+    }
   ]
 }

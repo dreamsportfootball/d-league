@@ -1,0 +1,166 @@
+name: Capture December 20 kits (ops only)
+on:
+  push:
+    branches:
+      - ops/capture-2026-12-20-kit-notice
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Install screenshot dependencies
+        run: |
+          npm install --no-save playwright sharp
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y fonts-noto-cjk
+      - name: Capture live official match headers
+        run: |
+          cat > capture.cjs <<'EOF'
+          const { chromium } = require('playwright');
+          const sharp = require('sharp');
+          const fs = require('fs');
+          const assert = require('node:assert/strict');
+          const matches = [
+            {
+              "id": "m2627-028",
+              "league": "L2",
+              "time": "09:00",
+              "home": {
+                "name": "黑狼FC",
+                "shortName": "黑狼FC",
+                "src": "black-wolf-fc-home.png"
+              },
+              "away": {
+                "name": "屏東野猿足球俱樂部",
+                "shortName": "屏東野猿",
+                "src": "pingtung-wild-ape-fc-away.png"
+              }
+            },
+            {
+              "id": "m2627-029",
+              "league": "L2",
+              "time": "10:00",
+              "home": {
+                "name": "銅雀",
+                "shortName": "銅雀",
+                "src": "tongque-club-home.png"
+              },
+              "away": {
+                "name": "SOUTHBOYS FC",
+                "shortName": "SOUTHBOYS FC",
+                "src": "southboys-fc-away.png"
+              }
+            },
+            {
+              "id": "m2627-030",
+              "league": "L2",
+              "time": "11:00",
+              "home": {
+                "name": "高雄香港人足球俱樂部",
+                "shortName": "高雄香港人足球俱樂部",
+                "src": "kaohsiung-hongkongers-fc-home.png"
+              },
+              "away": {
+                "name": "高雄業餘足球俱樂部",
+                "shortName": "高雄業餘足球俱樂部",
+                "src": "kaohsiung-amateur-fc-away.png"
+              }
+            },
+            {
+              "id": "m2627-031",
+              "league": "L1",
+              "time": "13:15",
+              "home": {
+                "name": "阿蓮FC",
+                "shortName": "阿蓮FC",
+                "src": "alian-fc-home.png"
+              },
+              "away": {
+                "name": "嘉義 235 FC",
+                "shortName": "嘉義 235 FC",
+                "src": "chiayi-235-fc-home.png"
+              }
+            },
+            {
+              "id": "m2627-032",
+              "league": "L1",
+              "time": "14:15",
+              "home": {
+                "name": "台南長青足球俱樂部",
+                "shortName": "台南長青足球俱樂部",
+                "src": "tainan-evergreen-home.png"
+              },
+              "away": {
+                "name": "高雄黑騎士足球隊",
+                "shortName": "高雄黑騎士足球隊",
+                "src": "kaohsiung-black-knights-away.png"
+              }
+            },
+            {
+              "id": "m2627-033",
+              "league": "L1",
+              "time": "15:15",
+              "home": {
+                "name": "KUROMI",
+                "shortName": "KUROMI",
+                "src": "kuromi-home.png"
+              },
+              "away": {
+                "name": "陳公舘",
+                "shortName": "陳公舘",
+                "src": "nanzhou-chen-away.png"
+              }
+            }
+          ];
+          (async()=>{
+            fs.mkdirSync('output', {recursive:true});
+            const browser = await chromium.launch({headless:true,args:['--no-sandbox']});
+            const ctx = await browser.newContext({viewport:{width:1280,height:900},deviceScaleFactor:2,locale:'zh-TW',timezoneId:'Asia/Taipei',serviceWorkers:'block'});
+            const page = await ctx.newPage();
+            const cards = [], verification=[];
+            for (const match of matches) {
+              const url='https://dreamsportfootball.github.io/d-league/matches/'+match.id+'?notice=20261220';
+              await page.goto(url,{waitUntil:'domcontentloaded',timeout:90000});
+              const dialog=page.locator('[role="dialog"]');
+              const header=dialog.locator('> div.relative.shrink-0.bg-white');
+              await header.waitFor({timeout:60000});
+              await page.evaluate(()=>document.fonts.ready);
+              await page.waitForFunction(()=>{const h=document.querySelector('[role="dialog"] > div.relative.shrink-0.bg-white'); return h && [...h.querySelectorAll('img')].length>=4 && [...h.querySelectorAll('img')].every(i=>i.complete&&i.naturalWidth>0)}, {timeout:60000});
+              const content=await header.innerText();
+              const title=await dialog.locator('#match-dialog-title').innerText();
+              const kits=await header.locator('img[title*="球衣"]').evaluateAll(imgs=>imgs.map(i=>({src:i.currentSrc,title:i.title,width:i.naturalWidth})));
+              const logos=await header.locator('a img[alt]').evaluateAll(imgs=>imgs.map(i=>({src:i.currentSrc,alt:i.alt,width:i.naturalWidth})));
+              console.log(match.id, JSON.stringify({content,title,kits,logos}));
+              const combined=content+' '+title;
+              assert(combined.includes(match.time),'time mismatch: '+combined);
+              assert(/12\s*[\/月]\s*20/.test(combined),'date mismatch: '+combined);
+              assert(combined.includes('4') && /輪/.test(combined),'round mismatch:'+combined);
+              assert(combined.includes(match.league)||combined.includes('LEAGUE '+match.league[1])||combined.includes('第'+match.league[1]+'級'),'league mismatch: '+combined);
+              for(const t of [match.home,match.away]) assert(combined.includes(t.name)||combined.includes(t.shortName),'team missing '+t.name);
+              assert.equal(kits.length,2);
+              assert.equal(logos.length,2);
+              for (const t of [match.home,match.away]) assert(kits.some(i=>i.src.includes(t.src)||i.src.includes(t.src.replace('.png','.webp'))),'kit mismatch '+t.src);
+              const buf=await header.screenshot({animations:'disabled'});
+              const dim=await sharp(buf).metadata();
+              console.log('capture',dim.width,dim.height);
+              assert(dim.width>=1550&&dim.height>=520,'header too small');
+              const crop=await sharp(buf).extract({left:Math.round((dim.width-1380)/2),top:55,width:1380,height:465}).extend({top:0,bottom:0,left:106,right:106,background:'#ffffff'}).png().toBuffer();
+              cards.push({input:crop,left:0,top:cards.length*474});
+              verification.push({url,match,content,title,kits,logos,originalSize:[dim.width,dim.height]});
+              fs.writeFileSync('output/'+match.id+'.png', crop);
+            }
+            const height=matches.length*465+(matches.length-1)*9;
+            await sharp({create:{width:1592,height,channels:3,background:'#eeeeee'}}).composite(cards).png().toFile('output/D_LEAGUE_2026-12-20_L1_L2_球衣安排_真實官網截圖合併長圖.png');
+            fs.writeFileSync('output/verification.json',JSON.stringify(verification,null,2));
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          EOF
+          node capture.cjs
+      - name: Upload verified images
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capture-2026-12-20
+          path: output/

@@ -360,6 +360,9 @@ const MatchCenter: React.FC = () => {
       {selectedMatchId && typeof document !== 'undefined' && createPortal(
         <MatchDialog
           matchId={selectedMatchId}
+          mascotIndex={filteredMatches.some((item) => item.id === selectedMatchId)
+            ? filteredMatches.findIndex((item) => item.id === selectedMatchId)
+            : undefined}
           onClose={closeMatch}
           onSelectMatch={selectMatch}
         />,

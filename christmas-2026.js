@@ -24,9 +24,17 @@ html[data-dl-christmas] [data-dl-season-dialog-santa]{display:block;position:abs
   html[data-dl-christmas] [data-dl-season-dialog-santa]{left:22px;top:21px;width:46px;height:42px}
 }
 @media (prefers-reduced-motion:no-preference){
-  html[data-dl-christmas] [data-dl-season-dialog-hop]{animation:dl-dialog-santa-hop .83s .18s ease-out 2}
+  html[data-dl-christmas] [data-dl-season-dialog-pose="7"]{transform-box:fill-box;transform-origin:center bottom;animation:dl-santa-turn-land .86s .12s ease-in-out both}
+  html[data-dl-christmas] [data-dl-season-dialog-pose="10"] [data-dl-season-left]{animation:dl-santa-raise-left .68s .12s ease-out both}
+  html[data-dl-christmas] [data-dl-season-dialog-pose="10"] [data-dl-season-right]{animation:dl-santa-raise-right .68s .12s ease-out both}
+  html[data-dl-christmas] [data-dl-season-dialog-pose="5"] [data-dl-season-left]{animation:dl-santa-spread-left .65s .12s ease-out both}
+  html[data-dl-christmas] [data-dl-season-dialog-pose="5"] [data-dl-season-right]{animation:dl-santa-spread-right .65s .12s ease-out both}
 }
-@keyframes dl-dialog-santa-hop{0%,100%{transform:translateY(0)}44%{transform:translateY(-3px)}}
+@keyframes dl-santa-turn-land{0%,100%{transform:translateY(0) scaleY(1) rotateY(0deg)}16%{transform:translateY(0) scaleY(.83) rotateY(0deg)}44%{transform:translateY(-5px) scaleY(1) rotateY(180deg)}70%{transform:translateY(-3px) scaleY(1) rotateY(360deg)}86%{transform:translateY(0) scaleY(.87) rotateY(360deg)}100%{transform:translateY(0) scaleY(1) rotateY(360deg)}}
+@keyframes dl-santa-raise-left{from{transform:rotate(-105deg)}to{transform:rotate(0)}}
+@keyframes dl-santa-raise-right{from{transform:rotate(105deg)}to{transform:rotate(0)}}
+@keyframes dl-santa-spread-left{from{transform:rotate(-65deg)}to{transform:rotate(0)}}
+@keyframes dl-santa-spread-right{from{transform:rotate(65deg)}to{transform:rotate(0)}}
 @keyframes dl-santa-cheer{0%,100%{transform:translateY(0)}44%{transform:translateY(-4px)}}
 `;
   document.head.append(style);

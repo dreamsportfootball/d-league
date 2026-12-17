@@ -313,10 +313,11 @@ const MatchDialog: React.FC<MatchDialogProps> = ({
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
+        data-dl-season-dialog=""
         aria-labelledby="match-dialog-title"
         className="dleague-motion-dialog-enter relative flex max-h-[calc(100dvh-1.5rem)] w-full max-w-[860px] flex-col overflow-hidden rounded-[24px] bg-white shadow-[0_28px_80px_rgba(0,0,0,0.28)] ring-1 ring-black/5 sm:max-h-[92dvh] sm:rounded-[30px]"
       >
-        <div className="relative shrink-0 bg-white px-5 pb-5 pt-6 sm:px-12 sm:pb-7 sm:pt-9">
+        <div data-dl-season-dialog-head="" className="relative shrink-0 bg-white px-5 pb-5 pt-6 sm:px-12 sm:pb-7 sm:pt-9">
           <button
             ref={closeButtonRef}
             type="button"
@@ -327,7 +328,23 @@ const MatchDialog: React.FC<MatchDialogProps> = ({
             <X className="h-5 w-5" />
           </button>
 
-          <div className="mb-6 text-center sm:mb-8">
+          <svg data-dl-season-dialog-santa="" className="hidden" width="44" height="40" viewBox="0 0 48 44" aria-hidden="true" focusable="false">
+            <ellipse cx="21" cy="40" rx="11" ry="2" fill="#c4ddc8" />
+            <g data-dl-season-dialog-hop="">
+              <path d="m18 29-3 9m12-9 5 7" stroke="#214333" strokeWidth="4" strokeLinecap="round" />
+              <path d="m16 23-7-5-3-8m21 12 8-6 2-8" stroke="#a32439" strokeWidth="4" strokeLinecap="round" />
+              <path d="M6 11V7m31 2V5" stroke="#f0b995" strokeWidth="2.2" strokeLinecap="round" />
+              <path d="M15 22h13l2 9q-8 4-17 0z" fill="#b9324a" stroke="#8e2032" strokeWidth=".8" />
+              <path d="M14 29h15" stroke="#224b35" strokeWidth="2" />
+              <circle cx="21" cy="16" r="6" fill="#edb895" />
+              <path d="M14 15q1-10 7-11 4-1 9 5l-4 5z" fill="#b9324a" />
+              <path d="M14 14q7-2 13-1m-10 7q4 5 8-1" fill="none" stroke="#fffdf1" strokeWidth="2.4" strokeLinecap="round" />
+              <circle cx="30" cy="9" r="2.2" fill="#fffdf1" />
+            </g>
+            <path d="m42 17 1 3 3 1-3 1-1 3-1-3-3-1 3-1zM4 24l.7 2.3 2.3.7-2.3.7L4 30l-.7-2.3L1 27l2.3-.7z" fill="#7c8e51" />
+          </svg>
+
+          <div data-dl-season-dialog-meta="" className="mb-6 text-center sm:mb-8">
             <p className="text-[13px] font-black tracking-[0.08em] text-brand-blue sm:text-sm">
               {match.league}・第 {match.round} 輪
             </p>
@@ -566,7 +583,7 @@ const MatchDialog: React.FC<MatchDialogProps> = ({
           )}
         </div>
 
-        <div className="grid shrink-0 grid-cols-2 border-t border-neutral-100 bg-neutral-50">
+        <div data-dl-season-dialog-foot="" className="grid shrink-0 grid-cols-2 border-t border-neutral-100 bg-neutral-50">
           <button
             type="button"
             disabled={!previousMatch}

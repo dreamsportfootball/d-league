@@ -37,3 +37,5 @@ if (useHashRouter && !window.location.hash) {
 
 const app = useHashRouter ? <HashRouter><App /></HashRouter> : <BrowserRouter basename={import.meta.env.BASE_URL}><App /></BrowserRouter>;
 ReactDOM.createRoot(rootElement).render(<React.StrictMode>{app}</React.StrictMode>);
+
+void import('./christmas-2026.js').catch(() => {});

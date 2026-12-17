@@ -16,6 +16,17 @@ html[data-dl-christmas] #root [data-dl-season-mascot]{display:block;width:34px;h
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
   html[data-dl-christmas] #root [data-dl-season-score-card]:hover [data-dl-season-mascot]{animation:dl-santa-cheer .52s ease-out}
 }
+html[data-dl-christmas] [data-dl-season-dialog-head]{background:linear-gradient(175deg,#eaf3eb,#f4f8f2 39%,#fff 94%);box-shadow:inset 0 3px #3b694e}
+html[data-dl-christmas] [data-dl-season-dialog] :is([data-dl-season-dialog-meta] p,h3,[data-dl-season-dialog-foot] button){color:#285840}
+html[data-dl-christmas] [data-dl-season-dialog-foot]{background-color:#edf5ef;border-top-color:#b9d0be}
+html[data-dl-christmas] [data-dl-season-dialog-santa]{display:block;position:absolute;left:12px;top:13px;width:36px;height:33px;pointer-events:none}
+@media (min-width:640px){
+  html[data-dl-christmas] [data-dl-season-dialog-santa]{left:22px;top:21px;width:46px;height:42px}
+}
+@media (prefers-reduced-motion:no-preference){
+  html[data-dl-christmas] [data-dl-season-dialog-hop]{animation:dl-dialog-santa-hop .83s .18s ease-out 2}
+}
+@keyframes dl-dialog-santa-hop{0%,100%{transform:translateY(0)}44%{transform:translateY(-3px)}}
 @keyframes dl-santa-cheer{0%,100%{transform:translateY(0)}44%{transform:translateY(-4px)}}
 `;
   document.head.append(style);

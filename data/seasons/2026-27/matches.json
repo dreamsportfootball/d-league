@@ -423,7 +423,8 @@
     "awayScore": 4,
     "status": "FINISHED",
     "timestamp": "2026-12-13T09:00:00+08:00",
-    "league": "L3"
+    "league": "L3",
+    "reportArticleId": "2026-27-match-report-m2627-025"
   },
   {
     "id": "m2627-026",
@@ -434,7 +435,8 @@
     "awayScore": 0,
     "status": "FINISHED",
     "timestamp": "2026-12-13T10:00:00+08:00",
-    "league": "L3"
+    "league": "L3",
+    "reportArticleId": "2026-27-match-report-m2627-026"
   },
   {
     "id": "m2627-027",
@@ -445,7 +447,8 @@
     "awayScore": 0,
     "status": "FINISHED",
     "timestamp": "2026-12-13T11:00:00+08:00",
-    "league": "L3"
+    "league": "L3",
+    "reportArticleId": "2026-27-match-report-m2627-027"
   },
   {
     "id": "m2627-028",

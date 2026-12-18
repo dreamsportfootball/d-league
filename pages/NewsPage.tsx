@@ -131,13 +131,7 @@ const NewsPage: React.FC = () => {
     }
   }, [location.key, navigationType]);
 
-  const sortedNews = useMemo(
-    () =>
-      getAllNews().sort(
-        (a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime(),
-      ),
-    [],
-  );
+  const sortedNews = useMemo(() => getAllNews(), []);
 
   const filteredNews = useMemo(
     () =>

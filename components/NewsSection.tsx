@@ -31,13 +31,7 @@ const renderNewsTitle = (title: string): React.ReactNode => {
 
 const NewsSection: React.FC = () => {
   const displayNews = useMemo(
-    () =>
-      getAllNews()
-        .sort(
-          (a, b) =>
-            new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime(),
-        )
-        .slice(0, 3),
+    () => getAllNews().slice(0, 3),
     [],
   );
 

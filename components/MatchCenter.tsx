@@ -48,9 +48,37 @@ interface MatchCardProps {
   match: Match;
   teamMap: Record<string, SeasonTeam>;
   onOpenMatch: (matchId: string) => void;
+  mascotIndex: number;
 }
 
-const MatchCard: React.FC<MatchCardProps> = ({ match, teamMap, onOpenMatch }) => {
+const CHRISTMAS_MASCOTS = [
+  { number: '7', jacket: '#b52e3f', detail: '#267754', arms: 'M15 17l-4 3-7 2m21-5 4 3 7 2', accent: 'M7 9l1-3M4 12l-2-1m31-2-1-3m4 6 2-1' },
+  { number: '10', jacket: '#8bd4f3', detail: '#205275', arms: 'M15 18l-5-4-1-7m16 11 5-4 1-7', accent: 'M9 7V3m22 4V3' },
+  { number: '5', jacket: '#fff2d0', detail: '#7a5a2e', arms: 'M15 18l-5-3-6 1m21 2 5-3 6 1', accent: 'M5 15l-2 1m32-1 2 1' },
+] as const;
+
+function ChristmasMatchMascot({ index }: { index: number }) {
+  const mascot = CHRISTMAS_MASCOTS[index % CHRISTMAS_MASCOTS.length];
+  return (
+    <svg data-dl-season-mascot="" data-shirt={mascot.number} className="hidden shrink-0" width="34" height="27" viewBox="0 0 40 32" aria-hidden="true" focusable="false">
+      <ellipse cx="20" cy="30" rx="11" ry="1.7" fill="#cae0ce" />
+      <path d="m17 23-2 6m8-6 2 6" stroke="#203a2f" strokeWidth="3" strokeLinecap="round" />
+      <path d={mascot.arms} stroke={mascot.detail} strokeWidth="3.2" strokeLinecap="round" fill="none" />
+      <path d={mascot.accent} stroke={index % 3 === 1 ? '#e3aa84' : mascot.detail} strokeWidth="1.25" strokeLinecap="round" fill="none" />
+      <path d="M15 16h10l2 8c-4 3-10 3-14 0z" fill={mascot.jacket} stroke={mascot.detail} strokeWidth=".9" />
+      {mascot.number === '10' && <path d="M17 17v8m6-8v8" stroke="white" strokeWidth="1.3" />}
+      <circle cx="20" cy="12" r="5" fill="#f1ba93" />
+      {mascot.number === '5' && <path d="M15.5 11q-2-3 1-3 1-3 3-1 2-3 4 0 3 0 2 4" fill="#35251e" />}
+      <path d="M14.5 11q1-8 5.4-8.5 4.2-.4 6.1 6.8l-1.6 1.2z" fill={mascot.number === '5' ? '#98334a' : '#b52e3f'} />
+      <path d="M15 10q4-1 10 0m-8 5.5q3 3.5 6 0" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" fill="none" />
+      <circle cx="20" cy="2.5" r="1.5" fill="#fdf9ee" />
+      <text x="20" y="23.8" textAnchor="middle" fontSize="6.8" fontWeight="900" fill={mascot.number === '7' ? '#fff' : '#17392a'}>{mascot.number}</text>
+      {mascot.number === '5' && <g fill="#35251e"><circle cx="16.5" cy="6.7" r="1.2" /><circle cx="18.1" cy="5.6" r="1.05" /><circle cx="22" cy="5.8" r="1" /></g>}
+    </svg>
+  );
+}
+
+const MatchCard: React.FC<MatchCardProps> = ({ match, teamMap, onOpenMatch, mascotIndex }) => {
   const homeTeam = teamMap[match.homeTeamId];
   const awayTeam = teamMap[match.awayTeamId];
   if (!homeTeam || !awayTeam) return null;
@@ -66,18 +94,19 @@ const MatchCard: React.FC<MatchCardProps> = ({ match, teamMap, onOpenMatch }) =>
       onClick={() => onOpenMatch(match.id)}
       data-analytics-event="match_open"
       data-analytics-label={match.id}
+      data-dl-season-score-card=""
       className="dleague-motion-match-card group relative mr-3 flex w-[85vw] shrink-0 snap-center cursor-pointer select-none flex-col overflow-hidden rounded-lg border border-neutral-200 bg-white text-left shadow-sm transition-[border-color,box-shadow,background-color] duration-200 last:mr-0 hover:border-neutral-300 hover:shadow-md active:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2 md:mr-4 md:w-80"
     >
       <div className="flex w-full min-w-0 shrink-0 items-center justify-between border-b border-neutral-100 bg-neutral-50 px-4 py-2">
         <div className="flex min-w-0 items-center">
-          <span className="whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-neutral-500 md:font-bold">
+          <span data-dl-season-score-meta="" className="whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-neutral-500 md:font-bold">
             {match.league} · 第{match.round}輪
           </span>
-          <span className="ml-2 truncate border-l border-neutral-200 pl-2 text-xs font-medium text-neutral-600 md:text-neutral-400">
+          <span data-dl-season-score-meta="" className="ml-2 truncate border-l border-neutral-200 pl-2 text-xs font-medium text-neutral-600 md:text-neutral-400">
             {dateString}
           </span>
         </div>
-        <span className="ml-2 shrink-0 text-xs font-extrabold text-neutral-600 md:font-bold md:text-neutral-400">
+        <span data-dl-season-score-meta="" className="ml-2 shrink-0 text-xs font-extrabold text-neutral-600 md:font-bold md:text-neutral-400">
           {isFinished ? '完賽' : timeString}
         </span>
       </div>
@@ -96,11 +125,11 @@ const MatchCard: React.FC<MatchCardProps> = ({ match, teamMap, onOpenMatch }) =>
                 />
               </div>
               <div className="min-w-0">
-                <span className="block w-full break-words text-lg font-extrabold leading-snug tracking-tight text-brand-black md:font-bold">
+                <span data-dl-season-score-text="" className="block w-full break-words text-lg font-extrabold leading-snug tracking-tight text-brand-black md:font-bold">
                   {team.name}
                 </span>
               </div>
-              <div className="min-w-0 text-right">
+              <div data-dl-season-score-value="" className="min-w-0 text-right">
                 <AnimatedScore
                   identity={`${match.id}:${team.id}`}
                   value={isFinished ? score ?? '-' : '-'}
@@ -114,15 +143,16 @@ const MatchCard: React.FC<MatchCardProps> = ({ match, teamMap, onOpenMatch }) =>
         </div>
         <div className="mt-5 flex shrink-0 items-center justify-between border-t border-neutral-100 pt-3 text-xs">
           {!isFinished ? (
-            <div className="flex min-w-0 items-center truncate font-medium text-neutral-600 md:text-neutral-400">
+            <div data-dl-season-score-text="" className="flex min-w-0 items-center truncate font-medium text-neutral-600 md:text-neutral-400">
               <MapPin className="mr-1 h-3 w-3 shrink-0" aria-hidden="true" />
               <span className="truncate">{match.venue}</span>
             </div>
           ) : (
-            <div className="flex w-full items-center justify-center font-bold text-brand-blue group-hover:underline">
+            <div data-dl-season-score-text="" className="flex w-full items-center justify-center font-bold text-brand-blue group-hover:underline">
               查看比賽 <ChevronRight className="ml-1 h-3 w-3" aria-hidden="true" />
             </div>
           )}
+          <ChristmasMatchMascot index={mascotIndex} />
         </div>
       </div>
       <div className="flex h-1.5 w-full shrink-0" aria-hidden="true">
@@ -287,12 +317,13 @@ const MatchCenter: React.FC = () => {
               }`}
             >
               {filteredMatches.length > 0 ? (
-                filteredMatches.map((match) => (
+                filteredMatches.map((match, index) => (
                   <MatchCard
                     key={match.id}
                     match={match}
                     teamMap={seasonData.teamMap}
                     onOpenMatch={selectMatch}
+                    mascotIndex={index}
                   />
                 ))
               ) : (
@@ -329,6 +360,9 @@ const MatchCenter: React.FC = () => {
       {selectedMatchId && typeof document !== 'undefined' && createPortal(
         <MatchDialog
           matchId={selectedMatchId}
+          mascotIndex={filteredMatches.some((item) => item.id === selectedMatchId)
+            ? filteredMatches.findIndex((item) => item.id === selectedMatchId)
+            : undefined}
           onClose={closeMatch}
           onSelectMatch={selectMatch}
         />,

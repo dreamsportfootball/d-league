@@ -38,6 +38,7 @@ interface MatchDialogProps {
   onClose: () => void;
   onSelectMatch: (matchId: string) => void;
   navigationMatchIds?: readonly string[];
+  mascotIndex?: number;
 }
 
 const copyText = async (value: string): Promise<void> => {
@@ -62,6 +63,7 @@ const MatchDialog: React.FC<MatchDialogProps> = ({
   onClose,
   onSelectMatch,
   navigationMatchIds,
+  mascotIndex,
 }) => {
   const { activeSeason, seasonData } = useSeason();
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -74,6 +76,11 @@ const MatchDialog: React.FC<MatchDialogProps> = ({
     () => seasonData.matches.find((item) => item.id === matchId) ?? null,
     [matchId, seasonData.matches],
   );
+
+  const localIndex = mascotIndex ?? seasonData.matches.findIndex((item) => item.id === matchId);
+  const christmasJersey = [7, 10, 5][Math.max(0, localIndex) % 3];
+  const christmasJacket = christmasJersey === 7 ? '#b9324a' : christmasJersey === 10 ? '#8bd4f3' : '#fff2d0';
+  const christmasTrim = christmasJersey === 7 ? '#276146' : christmasJersey === 10 ? '#246086' : '#7a5a2e';
 
   // Keep previous/next within the caller's explicit match set when supplied.
   // Homepage and schedule default to the entire active season.
@@ -313,10 +320,11 @@ const MatchDialog: React.FC<MatchDialogProps> = ({
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
+        data-dl-season-dialog=""
         aria-labelledby="match-dialog-title"
         className="dleague-motion-dialog-enter relative flex max-h-[calc(100dvh-1.5rem)] w-full max-w-[860px] flex-col overflow-hidden rounded-[24px] bg-white shadow-[0_28px_80px_rgba(0,0,0,0.28)] ring-1 ring-black/5 sm:max-h-[92dvh] sm:rounded-[30px]"
       >
-        <div className="relative shrink-0 bg-white px-5 pb-5 pt-6 sm:px-12 sm:pb-7 sm:pt-9">
+        <div data-dl-season-dialog-head="" className="relative shrink-0 bg-white px-5 pb-5 pt-6 sm:px-12 sm:pb-7 sm:pt-9">
           <button
             ref={closeButtonRef}
             type="button"
@@ -327,7 +335,40 @@ const MatchDialog: React.FC<MatchDialogProps> = ({
             <X className="h-5 w-5" />
           </button>
 
-          <div className="mb-6 text-center sm:mb-8">
+          <svg key={match.id} data-dl-season-dialog-santa="" data-shirt={christmasJersey} className="hidden" width="44" height="40" viewBox="0 0 48 44" aria-hidden="true" focusable="false">
+            <ellipse cx="24" cy="40" rx="11" ry="2" fill="#c4ddc8" />
+            <g data-dl-season-dialog-pose={christmasJersey}>
+              <path d={christmasJersey === 7 ? 'm20 29-5 9m12-9 5 9' : 'm20 29-1 9m8-9 1 9'} stroke="#214333" strokeWidth="3.5" strokeLinecap="round" />
+              {christmasJersey === 10 ? (
+                <>
+                  <g data-dl-season-left="" style={{ transformOrigin: '17px 24px' }}>
+                    <path d="m17 24-6-6-2-7" stroke={christmasTrim} strokeWidth="3.6" strokeLinecap="round" fill="none" />
+                    <path d="M9 11V7" stroke="#b67048" strokeWidth="1.8" strokeLinecap="round" />
+                  </g>
+                  <g data-dl-season-right="" style={{ transformOrigin: '30px 24px' }}>
+                    <path d="m30 24 6-6 2-7" stroke={christmasTrim} strokeWidth="3.6" strokeLinecap="round" fill="none" />
+                    <path d="M38 11V7" stroke="#b67048" strokeWidth="1.8" strokeLinecap="round" />
+                  </g>
+                </>
+              ) : (
+                <>
+                  <path data-dl-season-left="" style={{ transformOrigin: '17px 24px' }} d={christmasJersey === 7 ? 'm17 24-5 5-8 2' : 'm17 24-6-2H4'} stroke={christmasTrim} strokeWidth="3.6" strokeLinecap="round" fill="none" />
+                  <path data-dl-season-right="" style={{ transformOrigin: '30px 24px' }} d={christmasJersey === 7 ? 'm30 24 6 5 8 2' : 'm30 24 6-2h8'} stroke={christmasTrim} strokeWidth="3.6" strokeLinecap="round" fill="none" />
+                </>
+              )}
+              <path d="M17 22h13l2 9q-8 4-17 0z" fill={christmasJacket} stroke={christmasTrim} strokeWidth=".8" />
+              {christmasJersey === 10 && <path d="M20 23v8m7-8v8" stroke="#fff" strokeWidth="1.2" />}
+              <circle cx="24" cy="16" r="6" fill="#edb895" />
+              <path d="M17 15q1-10 7-11 4-1 9 5l-4 5z" fill="#b9324a" />
+              <path d="M17 14q7-2 13-1m-10 7q4 5 8-1" fill="none" stroke="#fffdf1" strokeWidth="2.4" strokeLinecap="round" />
+              <circle cx="33" cy="9" r="2.2" fill="#fffdf1" />
+              {christmasJersey === 5 && <g fill="#382820"><circle cx="17.8" cy="10.9" r="1.25" /><circle cx="19.5" cy="9.1" r="1.1" /><circle cx="21.2" cy="8.2" r="1.05" /></g>}
+              <text x="23.7" y="30" textAnchor="middle" fontSize="7" fontWeight="900" fill={christmasJersey === 7 ? '#fff' : '#17392a'}>{christmasJersey}</text>
+            </g>
+            <path d="m43 14 1 3 3 1-3 1-1 3-1-3-3-1 3-1zM4 16l.7 2.3 2.3.7-2.3.7L4 22l-.7-2.3L1 19l2.3-.7z" fill="#7c8e51" />
+          </svg>
+
+          <div data-dl-season-dialog-meta="" className="mb-6 text-center sm:mb-8">
             <p className="text-[13px] font-black tracking-[0.08em] text-brand-blue sm:text-sm">
               {match.league}・第 {match.round} 輪
             </p>
@@ -566,7 +607,7 @@ const MatchDialog: React.FC<MatchDialogProps> = ({
           )}
         </div>
 
-        <div className="grid shrink-0 grid-cols-2 border-t border-neutral-100 bg-neutral-50">
+        <div data-dl-season-dialog-foot="" className="grid shrink-0 grid-cols-2 border-t border-neutral-100 bg-neutral-50">
           <button
             type="button"
             disabled={!previousMatch}

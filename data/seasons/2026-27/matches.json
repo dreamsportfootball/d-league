@@ -200,7 +200,8 @@
       "firstHalf": "https://youtu.be/PaHTiLqeXA4",
       "secondHalf": "https://youtu.be/gSrKpMgZBnI"
     },
-    "albumId": "album-2026-11-15-matchday"
+    "albumId": "album-2026-11-15-matchday",
+    "reportArticleId": "2026-27-match-report-m2627-012"
   },
   {
     "id": "m2627-013",
@@ -216,7 +217,8 @@
       "firstHalf": "https://youtu.be/6QNBk6T3Hv0",
       "secondHalf": "https://youtu.be/Z-mnLO6J0D8"
     },
-    "albumId": "album-2026-11-15-matchday"
+    "albumId": "album-2026-11-15-matchday",
+    "reportArticleId": "2026-27-match-report-m2627-013"
   },
   {
     "id": "m2627-014",
@@ -318,7 +320,8 @@
       "firstHalf": "https://youtu.be/YOCn0QIqTVE",
       "secondHalf": "https://youtu.be/soxEErMVqfU"
     },
-    "albumId": "album-2026-12-06-matchday"
+    "albumId": "album-2026-12-06-matchday",
+    "reportArticleId": "2026-27-match-report-m2627-019"
   },
   {
     "id": "m2627-020",
@@ -336,7 +339,8 @@
     "videoUnavailableReasons": {
       "secondHalf": "因攝影設備鏡頭受損，未能錄影，敬請見諒。"
     },
-    "albumId": "album-2026-12-06-matchday"
+    "albumId": "album-2026-12-06-matchday",
+    "reportArticleId": "2026-27-match-report-m2627-020"
   },
   {
     "id": "m2627-021",
@@ -354,7 +358,8 @@
     "videoUnavailableReasons": {
       "firstHalf": "因攝影設備鏡頭受損，未能錄影，敬請見諒。"
     },
-    "albumId": "album-2026-12-06-matchday"
+    "albumId": "album-2026-12-06-matchday",
+    "reportArticleId": "2026-27-match-report-m2627-021"
   },
   {
     "id": "m2627-022",
@@ -370,7 +375,8 @@
       "firstHalf": "https://youtu.be/luxdu2gg2Ao",
       "secondHalf": "https://youtu.be/Qqsn3VASi6o"
     },
-    "albumId": "album-2026-12-06-matchday"
+    "albumId": "album-2026-12-06-matchday",
+    "reportArticleId": "2026-27-match-report-m2627-022"
   },
   {
     "id": "m2627-023",
@@ -388,7 +394,8 @@
     "videoUnavailableReasons": {
       "secondHalf": "因攝影設備鏡頭受損，未能錄影，敬請見諒。"
     },
-    "albumId": "album-2026-12-06-matchday"
+    "albumId": "album-2026-12-06-matchday",
+    "reportArticleId": "2026-27-match-report-m2627-023"
   },
   {
     "id": "m2627-024",
@@ -404,7 +411,8 @@
       "firstHalf": "https://youtu.be/xTDWHn_2UPI",
       "secondHalf": "https://youtu.be/siH9rjsuQI8"
     },
-    "albumId": "album-2026-12-06-matchday"
+    "albumId": "album-2026-12-06-matchday",
+    "reportArticleId": "2026-27-match-report-m2627-024"
   },
   {
     "id": "m2627-025",
@@ -419,7 +427,8 @@
     "videoUrls": {
       "firstHalf": "https://youtu.be/U3MMzDiLlhA",
       "secondHalf": "https://youtu.be/MZEJ2lDSOVQ"
-    }
+    },
+    "reportArticleId": "2026-27-match-report-m2627-025"
   },
   {
     "id": "m2627-026",
@@ -434,7 +443,8 @@
     "videoUrls": {
       "firstHalf": "https://youtu.be/ydr_FYLcxaM",
       "secondHalf": "https://youtu.be/IkmZ5VWhgUg"
-    }
+    },
+    "reportArticleId": "2026-27-match-report-m2627-026"
   },
   {
     "id": "m2627-027",
@@ -449,7 +459,8 @@
     "videoUrls": {
       "firstHalf": "https://youtu.be/tePHTc37xwY",
       "secondHalf": "https://youtu.be/V9kgAXQ15M8"
-    }
+    },
+    "reportArticleId": "2026-27-match-report-m2627-027"
   },
   {
     "id": "m2627-028",

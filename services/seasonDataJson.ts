@@ -1,5 +1,6 @@
 import { MATCH_VENUE_NAME } from '../config/siteConfig';
 import { SEASON_IDS } from '../config/siteManifest.js';
+import { sortNewsByTimeline } from '../utils/newsTimeline';
 import playerIdentityAliases from '../data/playerIdentityAliases.json';
 import type { Match, NewsArticle, Video } from '../types';
 import type { DisciplineDecision, MatchLineup } from '../types/discipline';
@@ -184,7 +185,9 @@ const latestPlayerImageByIdentity = new Map<string, string>();
   });
 });
 
-const ALL_NEWS: NewsArticle[] = SEASON_IDS.flatMap((seasonId) => DATA[seasonId].news);
+const ALL_NEWS: NewsArticle[] = sortNewsByTimeline(
+  SEASON_IDS.map((seasonId) => ({ seasonId, news: DATA[seasonId].news, matches: DATA[seasonId].matches })),
+);
 
 export const getSeasonData = (seasonId: SeasonId): SeasonData => DATA[seasonId];
 export const getLatestPlayerImageUrl = (

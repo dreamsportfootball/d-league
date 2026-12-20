@@ -1193,6 +1193,14 @@
   ],
   "m2627-029": [
     {
+      "id": "m2627-029-2",
+      "minute": 12,
+      "player": "伊而凡",
+      "playerId": "sb26-07",
+      "type": "GOAL",
+      "team": "AWAY"
+    },
+    {
       "id": "m2627-029-1",
       "minute": 39,
       "player": "李相慶",

@@ -1218,5 +1218,107 @@
       "type": "GOAL",
       "team": "AWAY"
     }
+  ],
+  "m2627-031": [
+    {
+      "id": "m2627-031-1",
+      "minute": 5,
+      "player": "傅韋達",
+      "playerId": "c23526-15",
+      "type": "GOAL",
+      "team": "AWAY"
+    },
+    {
+      "id": "m2627-031-2",
+      "minute": 8,
+      "player": "黃偉倫",
+      "playerId": "c23526-05",
+      "type": "GOAL",
+      "team": "AWAY"
+    },
+    {
+      "id": "m2627-031-3",
+      "minute": 16,
+      "player": "黃偉倫",
+      "playerId": "c23526-05",
+      "type": "GOAL",
+      "team": "AWAY"
+    }
+  ],
+  "m2627-032": [
+    {
+      "id": "m2627-032-1",
+      "minute": 33,
+      "player": "劉宗瑋",
+      "playerId": "te26-03",
+      "type": "GOAL",
+      "team": "HOME"
+    },
+    {
+      "id": "m2627-032-2",
+      "minute": 34,
+      "player": "ALI",
+      "playerId": "kbk26-07",
+      "type": "GOAL",
+      "team": "AWAY"
+    },
+    {
+      "id": "m2627-032-3",
+      "minute": 38,
+      "player": "蕭貽陽",
+      "playerId": "te26-05",
+      "type": "GOAL",
+      "team": "HOME"
+    }
+  ],
+  "m2627-033": [
+    {
+      "id": "m2627-033-1",
+      "minute": 12,
+      "player": "盧冠宇",
+      "playerId": "ku26-07",
+      "type": "GOAL",
+      "team": "HOME"
+    },
+    {
+      "id": "m2627-033-2",
+      "minute": 13,
+      "player": "顏廷翰",
+      "playerId": "ku26-16",
+      "type": "GOAL",
+      "team": "HOME"
+    },
+    {
+      "id": "m2627-033-3",
+      "minute": 24,
+      "player": "洪品丞",
+      "playerId": "ch26-06",
+      "type": "GOAL",
+      "team": "AWAY"
+    },
+    {
+      "id": "m2627-033-4",
+      "minute": 30,
+      "player": "吳明威",
+      "playerId": "ch26-15",
+      "type": "GOAL",
+      "team": "AWAY"
+    },
+    {
+      "id": "m2627-033-5",
+      "minute": 33,
+      "player": "林家銘",
+      "playerId": "ch26-02",
+      "type": "GOAL",
+      "team": "AWAY"
+    },
+    {
+      "id": "m2627-033-6",
+      "minute": 34,
+      "player": "林家銘",
+      "playerId": "ch26-02",
+      "type": "GOAL",
+      "team": "AWAY"
+    }
   ]
 }

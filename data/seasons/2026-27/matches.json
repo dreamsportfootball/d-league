@@ -500,9 +500,9 @@
     "round": 4,
     "homeTeamId": "t_alian_2026",
     "awayTeamId": "t_chiayi_235_2026",
-    "homeScore": null,
-    "awayScore": null,
-    "status": "SCHEDULED",
+    "homeScore": 0,
+    "awayScore": 3,
+    "status": "FINISHED",
     "timestamp": "2026-12-20T13:15:00+08:00",
     "league": "L1"
   },
@@ -511,20 +511,24 @@
     "round": 4,
     "homeTeamId": "t_tainan_evergreen_2026",
     "awayTeamId": "t_kaohsiung_black_knights_2026",
-    "homeScore": null,
-    "awayScore": null,
-    "status": "SCHEDULED",
+    "homeScore": 2,
+    "awayScore": 3,
+    "status": "FINISHED",
     "timestamp": "2026-12-20T14:15:00+08:00",
-    "league": "L1"
+    "league": "L1",
+    "unattributedGoals": {
+      "AWAY": 2
+    },
+    "administrativeNote": "高雄黑騎士第 11、13 分鐘進球者待確認，比分已確認。"
   },
   {
     "id": "m2627-033",
     "round": 4,
     "homeTeamId": "t_kuromi_2026",
     "awayTeamId": "t_chen_2026",
-    "homeScore": null,
-    "awayScore": null,
-    "status": "SCHEDULED",
+    "homeScore": 2,
+    "awayScore": 4,
+    "status": "FINISHED",
     "timestamp": "2026-12-20T15:15:00+08:00",
     "league": "L1"
   },

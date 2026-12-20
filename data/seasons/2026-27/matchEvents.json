@@ -1172,5 +1172,43 @@
       "type": "GOAL",
       "team": "AWAY"
     }
+  ],
+  "m2627-028": [
+    {
+      "id": "m2627-028-1",
+      "minute": 17,
+      "player": "張閎凱",
+      "playerId": "bw26-11",
+      "type": "GOAL",
+      "team": "HOME"
+    },
+    {
+      "id": "m2627-028-2",
+      "minute": 25,
+      "player": "王廷夫",
+      "playerId": "bw26-16",
+      "type": "GOAL",
+      "team": "HOME"
+    }
+  ],
+  "m2627-029": [
+    {
+      "id": "m2627-029-1",
+      "minute": 39,
+      "player": "李相慶",
+      "playerId": "tq26-07",
+      "type": "GOAL",
+      "team": "HOME"
+    }
+  ],
+  "m2627-030": [
+    {
+      "id": "m2627-030-1",
+      "minute": 20,
+      "player": "林品華",
+      "playerId": "ka26-42",
+      "type": "GOAL",
+      "team": "AWAY"
+    }
   ]
 }

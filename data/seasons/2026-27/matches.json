@@ -467,9 +467,9 @@
     "round": 4,
     "homeTeamId": "t_black_wolf_2026",
     "awayTeamId": "t_pingtung_wild_ape_2026",
-    "homeScore": null,
-    "awayScore": null,
-    "status": "SCHEDULED",
+    "homeScore": 2,
+    "awayScore": 0,
+    "status": "FINISHED",
     "timestamp": "2026-12-20T09:00:00+08:00",
     "league": "L2"
   },
@@ -478,20 +478,24 @@
     "round": 4,
     "homeTeamId": "t_tongque_2026",
     "awayTeamId": "t_southboys_2026",
-    "homeScore": null,
-    "awayScore": null,
-    "status": "SCHEDULED",
+    "homeScore": 1,
+    "awayScore": 1,
+    "status": "FINISHED",
     "timestamp": "2026-12-20T10:00:00+08:00",
-    "league": "L2"
+    "league": "L2",
+    "unattributedGoals": {
+      "AWAY": 1
+    },
+    "administrativeNote": "SOUTHBOYS FC 第 12 分鐘進球者待確認，比分已確認。"
   },
   {
     "id": "m2627-030",
     "round": 4,
     "homeTeamId": "t_kaohsiung_hk_2026",
     "awayTeamId": "t_kaohsiung_amateur_2026",
-    "homeScore": null,
-    "awayScore": null,
-    "status": "SCHEDULED",
+    "homeScore": 0,
+    "awayScore": 1,
+    "status": "FINISHED",
     "timestamp": "2026-12-20T11:00:00+08:00",
     "league": "L2"
   },

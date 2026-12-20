@@ -1247,6 +1247,22 @@
   ],
   "m2627-032": [
     {
+      "id": "m2627-032-4",
+      "minute": 11,
+      "player": "連于翔",
+      "playerId": "kbk26-09",
+      "type": "GOAL",
+      "team": "AWAY"
+    },
+    {
+      "id": "m2627-032-5",
+      "minute": 13,
+      "player": "連于翔",
+      "playerId": "kbk26-09",
+      "type": "GOAL",
+      "team": "AWAY"
+    },
+    {
       "id": "m2627-032-1",
       "minute": 33,
       "player": "劉宗瑋",

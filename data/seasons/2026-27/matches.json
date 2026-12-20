@@ -515,11 +515,7 @@
     "awayScore": 3,
     "status": "FINISHED",
     "timestamp": "2026-12-20T14:15:00+08:00",
-    "league": "L1",
-    "unattributedGoals": {
-      "AWAY": 2
-    },
-    "administrativeNote": "高雄黑騎士第 11、13 分鐘進球者待確認，比分已確認。"
+    "league": "L1"
   },
   {
     "id": "m2627-033",

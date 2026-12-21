@@ -471,7 +471,11 @@
     "awayScore": 0,
     "status": "FINISHED",
     "timestamp": "2026-12-20T09:00:00+08:00",
-    "league": "L2"
+    "league": "L2",
+    "videoUrls": {
+      "firstHalf": "https://youtu.be/EP5VGa2RTT4",
+      "secondHalf": "https://youtu.be/NkuJ5av_P5g"
+    }
   },
   {
     "id": "m2627-029",
@@ -482,7 +486,11 @@
     "awayScore": 1,
     "status": "FINISHED",
     "timestamp": "2026-12-20T10:00:00+08:00",
-    "league": "L2"
+    "league": "L2",
+    "videoUrls": {
+      "firstHalf": "https://youtu.be/sKHUg4cAqfE",
+      "secondHalf": "https://youtu.be/IyPjgp7WioQ"
+    }
   },
   {
     "id": "m2627-030",
@@ -493,7 +501,11 @@
     "awayScore": 1,
     "status": "FINISHED",
     "timestamp": "2026-12-20T11:00:00+08:00",
-    "league": "L2"
+    "league": "L2",
+    "videoUrls": {
+      "firstHalf": "https://youtu.be/XAlXNMoOlV0",
+      "secondHalf": "https://youtu.be/I2P_YczxjDo"
+    }
   },
   {
     "id": "m2627-031",
@@ -504,7 +516,11 @@
     "awayScore": 3,
     "status": "FINISHED",
     "timestamp": "2026-12-20T13:15:00+08:00",
-    "league": "L1"
+    "league": "L1",
+    "videoUrls": {
+      "firstHalf": "https://youtu.be/_DxVRwEnl-M",
+      "secondHalf": "https://youtu.be/yBuSsNgUuWU"
+    }
   },
   {
     "id": "m2627-032",
@@ -515,7 +531,11 @@
     "awayScore": 3,
     "status": "FINISHED",
     "timestamp": "2026-12-20T14:15:00+08:00",
-    "league": "L1"
+    "league": "L1",
+    "videoUrls": {
+      "firstHalf": "https://youtu.be/ZoqX7ImfFXU",
+      "secondHalf": "https://youtu.be/FFVT8OGlJEA"
+    }
   },
   {
     "id": "m2627-033",

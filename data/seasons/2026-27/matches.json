@@ -546,7 +546,11 @@
     "awayScore": 4,
     "status": "FINISHED",
     "timestamp": "2026-12-20T15:15:00+08:00",
-    "league": "L1"
+    "league": "L1",
+    "videoUrls": {
+      "firstHalf": "https://youtu.be/cXXNpFJqWI4",
+      "secondHalf": "https://youtu.be/Pt5zjJ4jkfs"
+    }
   },
   {
     "id": "m2627-034",

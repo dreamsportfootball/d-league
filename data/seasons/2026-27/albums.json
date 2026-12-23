@@ -82,5 +82,23 @@
     "date": "2026/12/06",
     "cover": "assets/media/2026-27/matchday-2026-12-06-landscape.png",
     "link": "https://eu.zonerama.com/DLEAGUE/Album/17488322"
+  },
+  {
+    "id": "album-2026-12-13-matchday",
+    "seasonId": "2026-27",
+    "scope": "MATCH_DAY",
+    "title": "L3 第 3 輪",
+    "date": "2026/12/13",
+    "cover": "assets/media/2026-27/m2627-026-report-landscape.webp",
+    "link": "https://eu.zonerama.com/Link/Open/6b2b5281c9651b3437b6357f"
+  },
+  {
+    "id": "album-2026-12-20-matchday",
+    "seasonId": "2026-27",
+    "scope": "MATCH_DAY",
+    "title": "L1/L2 第 4 輪",
+    "date": "2026/12/20",
+    "cover": "banner.png",
+    "link": "https://eu.zonerama.com/Link/Open/6b2b5266c9651b3437b63315"
   }
 ]

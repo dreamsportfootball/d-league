@@ -428,7 +428,8 @@
       "firstHalf": "https://youtu.be/U3MMzDiLlhA",
       "secondHalf": "https://youtu.be/MZEJ2lDSOVQ"
     },
-    "reportArticleId": "2026-27-match-report-m2627-025"
+    "reportArticleId": "2026-27-match-report-m2627-025",
+    "albumId": "album-2026-12-13-matchday"
   },
   {
     "id": "m2627-026",
@@ -444,7 +445,8 @@
       "firstHalf": "https://youtu.be/ydr_FYLcxaM",
       "secondHalf": "https://youtu.be/IkmZ5VWhgUg"
     },
-    "reportArticleId": "2026-27-match-report-m2627-026"
+    "reportArticleId": "2026-27-match-report-m2627-026",
+    "albumId": "album-2026-12-13-matchday"
   },
   {
     "id": "m2627-027",
@@ -460,7 +462,8 @@
       "firstHalf": "https://youtu.be/tePHTc37xwY",
       "secondHalf": "https://youtu.be/V9kgAXQ15M8"
     },
-    "reportArticleId": "2026-27-match-report-m2627-027"
+    "reportArticleId": "2026-27-match-report-m2627-027",
+    "albumId": "album-2026-12-13-matchday"
   },
   {
     "id": "m2627-028",
@@ -475,7 +478,8 @@
     "videoUrls": {
       "firstHalf": "https://youtu.be/EP5VGa2RTT4",
       "secondHalf": "https://youtu.be/NkuJ5av_P5g"
-    }
+    },
+    "albumId": "album-2026-12-20-matchday"
   },
   {
     "id": "m2627-029",
@@ -490,7 +494,8 @@
     "videoUrls": {
       "firstHalf": "https://youtu.be/sKHUg4cAqfE",
       "secondHalf": "https://youtu.be/IyPjgp7WioQ"
-    }
+    },
+    "albumId": "album-2026-12-20-matchday"
   },
   {
     "id": "m2627-030",
@@ -505,7 +510,8 @@
     "videoUrls": {
       "firstHalf": "https://youtu.be/XAlXNMoOlV0",
       "secondHalf": "https://youtu.be/I2P_YczxjDo"
-    }
+    },
+    "albumId": "album-2026-12-20-matchday"
   },
   {
     "id": "m2627-031",
@@ -520,7 +526,8 @@
     "videoUrls": {
       "firstHalf": "https://youtu.be/_DxVRwEnl-M",
       "secondHalf": "https://youtu.be/yBuSsNgUuWU"
-    }
+    },
+    "albumId": "album-2026-12-20-matchday"
   },
   {
     "id": "m2627-032",
@@ -535,7 +542,8 @@
     "videoUrls": {
       "firstHalf": "https://youtu.be/ZoqX7ImfFXU",
       "secondHalf": "https://youtu.be/FFVT8OGlJEA"
-    }
+    },
+    "albumId": "album-2026-12-20-matchday"
   },
   {
     "id": "m2627-033",
@@ -550,7 +558,8 @@
     "videoUrls": {
       "firstHalf": "https://youtu.be/cXXNpFJqWI4",
       "secondHalf": "https://youtu.be/Pt5zjJ4jkfs"
-    }
+    },
+    "albumId": "album-2026-12-20-matchday"
   },
   {
     "id": "m2627-034",

@@ -358,27 +358,12 @@ const MatchDialog: React.FC<MatchDialogProps> = ({
               )}
               <path d="M17 22h13l2 9q-8 4-17 0z" fill={christmasJacket} stroke={christmasTrim} strokeWidth=".8" />
               {christmasJersey === 10 && <path d="M20 23v8m7-8v8" stroke="#fff" strokeWidth="1.2" />}
-              <g data-dl-jersey-badge="">
-                <rect x="26" y="22.3" width="3.6" height="3.6" rx=".65" fill="#fff" stroke={christmasTrim} strokeWidth=".2" />
-                <image href="https://cdn.store-assets.com/s/783745/f/16299215.png" x="26.2" y="22.5" width="3.2" height="3.2" preserveAspectRatio="xMidYMid meet" />
-              </g>
               <circle cx="24" cy="16" r="6" fill="#edb895" />
-              <g data-dl-costume="christmas">
-                <path d="M17 15q1-10 7-11 4-1 9 5l-4 5z" fill="#b9324a" />
-                <path d="M17 14q7-2 13-1m-10 7q4 5 8-1" fill="none" stroke="#fffdf1" strokeWidth="2.4" strokeLinecap="round" />
-                <circle cx="33" cy="9" r="2.2" fill="#fffdf1" />
-                {christmasJersey === 5 && <g fill="#382820"><circle cx="17.8" cy="10.9" r="1.25" /><circle cx="19.5" cy="9.1" r="1.1" /><circle cx="21.2" cy="8.2" r="1.05" /></g>}
-              </g>
-              <g data-dl-costume="football" display="none">
-                {christmasJersey === 5 ? (
-                  <path d="M18 16q-3-3-1-5 1-3 4-2 1-3 4-1.5 3-1 4 2 3 1 1 5l-2-2q-5-3-10 3z" fill="#382820" />
-                ) : (
-                  <path d={christmasJersey === 7 ? 'M18 16v-5q1-5 6-5 5 0 6 5v4l-3-2-7 1z' : 'M18 16v-5q0-5 6-5 6 0 6 5v5l-2-3-7-2z'} fill="#2f251f" />
-                )}
-                <circle cx="21.8" cy="16" r=".55" fill="#332722" /><circle cx="26.2" cy="16" r=".55" fill="#332722" />
-                <path d="M22.2 18.7q1.8 1.6 3.6 0" fill="none" stroke="#995e48" strokeWidth=".75" strokeLinecap="round" />
-              </g>
-              <text x="23.7" y="30.8" textAnchor="middle" fontSize="7" fontWeight="900" fill={christmasJersey === 7 ? '#fff' : '#17392a'}>{christmasJersey}</text>
+              <path d="M17 15q1-10 7-11 4-1 9 5l-4 5z" fill="#b9324a" />
+              <path d="M17 14q7-2 13-1m-10 7q4 5 8-1" fill="none" stroke="#fffdf1" strokeWidth="2.4" strokeLinecap="round" />
+              <circle cx="33" cy="9" r="2.2" fill="#fffdf1" />
+              {christmasJersey === 5 && <g fill="#382820"><circle cx="17.8" cy="10.9" r="1.25" /><circle cx="19.5" cy="9.1" r="1.1" /><circle cx="21.2" cy="8.2" r="1.05" /></g>}
+              <text x="23.7" y="30" textAnchor="middle" fontSize="7" fontWeight="900" fill={christmasJersey === 7 ? '#fff' : '#17392a'}>{christmasJersey}</text>
             </g>
             <path d="m43 14 1 3 3 1-3 1-1 3-1-3-3-1 3-1zM4 16l.7 2.3 2.3.7-2.3.7L4 22l-.7-2.3L1 19l2.3-.7z" fill="#7c8e51" />
           </svg>

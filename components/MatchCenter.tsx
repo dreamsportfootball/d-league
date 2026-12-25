@@ -67,6 +67,10 @@ function ChristmasMatchMascot({ index }: { index: number }) {
       <path d={mascot.accent} stroke={index % 3 === 1 ? '#e3aa84' : mascot.detail} strokeWidth="1.25" strokeLinecap="round" fill="none" />
       <path d="M15 16h10l2 8c-4 3-10 3-14 0z" fill={mascot.jacket} stroke={mascot.detail} strokeWidth=".9" />
       {mascot.number === '10' && <path d="M17 17v8m6-8v8" stroke="white" strokeWidth="1.3" />}
+      <g data-dl-jersey-badge="">
+        <rect x="21.9" y="16.5" width="3.2" height="3.2" rx=".55" fill="#fff" stroke={mascot.detail} strokeWidth=".18" />
+        <image href="https://cdn.store-assets.com/s/783745/f/16299215.png" x="22.1" y="16.7" width="2.8" height="2.8" preserveAspectRatio="xMidYMid meet" />
+      </g>
       <circle cx="20" cy="12" r="5" fill="#f1ba93" />
       <g data-dl-costume="christmas">
         {mascot.number === '5' && <path d="M15.5 11q-2-3 1-3 1-3 3-1 2-3 4 0 3 0 2 4" fill="#35251e" />}
@@ -83,7 +87,7 @@ function ChristmasMatchMascot({ index }: { index: number }) {
         <circle cx="18.2" cy="12" r=".45" fill="#332722" /><circle cx="21.8" cy="12" r=".45" fill="#332722" />
         <path d="M18.5 14.2q1.5 1.1 3 0" stroke="#995e48" strokeWidth=".6" fill="none" strokeLinecap="round" />
       </g>
-      <text x="20" y="23.8" textAnchor="middle" fontSize="6.8" fontWeight="900" fill={mascot.number === '7' ? '#fff' : '#17392a'}>{mascot.number}</text>
+      <text x="20" y="24.5" textAnchor="middle" fontSize="6.8" fontWeight="900" fill={mascot.number === '7' ? '#fff' : '#17392a'}>{mascot.number}</text>
       {mascot.number === '5' && <g data-dl-costume="christmas" fill="#35251e"><circle cx="16.5" cy="6.7" r="1.2" /><circle cx="18.1" cy="5.6" r="1.05" /><circle cx="22" cy="5.8" r="1" /></g>}
     </svg>
   );

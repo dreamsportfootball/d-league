@@ -452,7 +452,7 @@ const PlayerPage: React.FC = () => {
                   ['紅牌', preferredSeasonRedCards],
                 ].map(([label, value]) => (
                   <div key={label} className="min-w-0 px-2 text-center first:pl-0 sm:px-4 lg:px-5">
-                    <dt className="truncate text-[9px] font-bold tracking-[0.12em] text-neutral-500 sm:text-[10px]">{label}</dt>
+                    <dt className="truncate text-[11px] font-bold tracking-wide text-neutral-600 sm:text-xs">{label}</dt>
                     <dd className="mt-2 font-display text-3xl font-black leading-none tabular-nums text-brand-black sm:text-4xl lg:text-[42px]">
                       {value}
                     </dd>
@@ -607,7 +607,7 @@ const PlayerPage: React.FC = () => {
                       data-analytics-event="match_open"
                       data-analytics-label={record.match.id}
                       aria-label={`查看 ${formatPlayerMatchDate(record.match.timestamp)} ${home.shortName} 對 ${away.shortName} 比賽，進球 ${goals}，黃牌 ${yellowCards}，紅牌 ${redCards}`}
-                      className="w-full min-h-11 py-1.5 text-left transition-colors active:bg-neutral-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-blue"
+                      className="w-full min-h-11 rounded-md py-1.5 text-left transition-colors hover:bg-neutral-50 active:bg-neutral-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-blue"
                     >
                       <div className="flex items-center justify-between gap-2 text-[11px] font-medium text-neutral-500">
                         <span className="min-w-0 truncate tabular-nums">
@@ -623,7 +623,7 @@ const PlayerPage: React.FC = () => {
                       <div className="mt-1 flex min-w-0 items-center justify-between gap-2">
                         <span className="flex min-w-0 flex-1 items-center gap-1 text-[12px] font-bold leading-5 text-brand-black">
                           <span className="min-w-0 truncate">{compactEventTeamName(home)}</span>
-                          <span className="shrink-0 text-[10px] font-medium text-neutral-400">vs</span>
+                          <span className="shrink-0 text-[10px] font-medium text-neutral-600">vs</span>
                           <span className="min-w-0 truncate">{compactEventTeamName(away)}</span>
                         </span>
                         <span className="grid w-[96px] shrink-0 grid-cols-3 gap-1 text-center text-[12px] font-semibold tabular-nums text-brand-black">

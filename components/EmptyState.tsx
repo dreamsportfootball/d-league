@@ -25,7 +25,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
   primaryButton,
   eyebrow,
 }) => (
-  <div className="flex min-h-[360px] w-full flex-col items-center justify-center rounded-2xl border border-dashed border-neutral-300 bg-neutral-50 px-6 py-16 text-center">
+  <div className="flex min-h-[280px] w-full flex-col items-center justify-center rounded-xl border border-dashed border-neutral-300 bg-neutral-50 px-5 py-10 text-center md:min-h-[360px] md:px-6 md:py-16">
     <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-neutral-200">
       <ClipboardList className="h-6 w-6 text-brand-blue" aria-hidden="true" />
     </div>

@@ -218,3 +218,54 @@ section[aria-label="店家餐點照片"] > .grid > div {
     border-top-width: 0;
   }
 }
+
+/* Master UI-inspired primitives: keep D LEAGUE's own tokens and established
+   layouts. Small surfaces share elevation; status always retains a text label. */
+.dl-ui-overlay {
+  box-shadow: 0 2px 4px rgb(10 10 10 / 0.05), 0 10px 24px rgb(10 10 10 / 0.1);
+}
+
+.dl-ui-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 20px;
+  padding-inline: 7px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.dl-ui-status--finished {
+  background: color-mix(in srgb, var(--color-brand-blue) 9%, white);
+  color: var(--color-brand-blue);
+}
+.dl-ui-status--scheduled {
+  background: #f0f0f0;
+  color: #404040;
+}
+
+/* Expanded mobile table: keep the identity anchored while scrolling stats.
+   The fixed column widths are explicit in its colgroup (40 + 164px). */
+.dl-ui-standings-scroll {
+  overscroll-behavior-x: contain;
+}
+.dl-ui-fixed-standings > :is(thead, tbody) > tr > :is(th, td):nth-child(-n+2) {
+  position: sticky;
+  z-index: 1;
+  background-color: white;
+  border-bottom: 1px solid #f0f0f0;
+}
+.dl-ui-fixed-standings > :is(thead, tbody) > tr > :is(th, td):first-child {
+  left: 0;
+}
+.dl-ui-fixed-standings > :is(thead, tbody) > tr > :is(th, td):nth-child(2) {
+  left: 40px;
+  box-shadow: 1px 0 0 #e5e5e5;
+}
+.dl-ui-fixed-standings > thead > tr > th {
+  border-bottom: 1px solid #e5e5e5;
+}
+.dl-ui-fixed-standings > tbody > tr > td {
+  border-bottom: 1px solid #f0f0f0;
+}

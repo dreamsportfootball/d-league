@@ -34,7 +34,7 @@ const SeasonPageHeader: React.FC<SeasonPageHeaderProps> = ({
       <div className="md:flex md:items-end md:justify-between md:gap-8">
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-3 md:block">
-            <h1 className="min-w-0 whitespace-nowrap font-display text-[32px] font-extrabold uppercase leading-none tracking-tight text-brand-black md:mb-5 md:text-6xl">
+            <h1 className="min-w-0 break-words font-display text-[clamp(1.65rem,8vw,2rem)] font-extrabold uppercase leading-none tracking-tight text-brand-black md:mb-5 md:whitespace-nowrap md:text-6xl">
               {title}{' '}<span className="text-brand-blue">{accent}</span>
             </h1>
 

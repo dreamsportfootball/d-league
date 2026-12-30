@@ -38,8 +38,8 @@ const renderScore = (match: Match, compact = false) => {
   return (
     <span
       className={compact
-        ? 'font-display text-[10px] font-medium uppercase tracking-widest text-neutral-300'
-        : 'font-display text-xs font-medium uppercase tracking-widest text-neutral-300'}
+        ? 'font-display text-[10px] font-medium uppercase tracking-widest text-neutral-500'
+        : 'font-display text-xs font-medium uppercase tracking-widest text-neutral-500'}
     >
       VS
     </span>
@@ -156,7 +156,7 @@ const FullSchedule: React.FC<FullScheduleProps> = ({
                       {hasScore ? (
                         <AnimatedScore identity={match.id} value={`${match.homeScore} - ${match.awayScore}`} className="font-display text-[17px] font-black leading-none tracking-tight text-brand-black tabular-nums" />
                       ) : (
-                        <span className="font-display text-[9px] font-medium uppercase tracking-[0.14em] text-neutral-300">
+                        <span className="font-display text-[9px] font-medium uppercase tracking-[0.14em] text-neutral-500">
                           VS
                         </span>
                       )}
@@ -194,7 +194,7 @@ const FullSchedule: React.FC<FullScheduleProps> = ({
                   data-analytics-event="match_open"
                   data-analytics-label={match.id}
                   aria-label={accessibilityLabel}
-                  className={`dleague-motion-match-row group relative hidden w-full cursor-pointer items-center overflow-hidden border-b border-neutral-100 px-4 py-3.5 text-left transition-colors md:grid md:grid-cols-[128px_minmax(0,1fr)_68px_minmax(0,1fr)_88px] md:hover:bg-neutral-100 ${teamRowBackground}`}
+                  className={`dleague-motion-match-row group relative hidden w-full cursor-pointer items-center overflow-hidden border-b border-neutral-100 px-4 py-3.5 text-left transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-blue md:grid md:grid-cols-[128px_minmax(0,1fr)_68px_minmax(0,1fr)_88px] md:hover:bg-neutral-100 ${teamRowBackground}`}
                 >
                   <div className="absolute bottom-0 left-0 top-0 w-1 -translate-x-full bg-brand-blue transition-transform duration-300 group-hover:translate-x-0" />
 
@@ -280,7 +280,7 @@ const FullSchedule: React.FC<FullScheduleProps> = ({
                     </div>
                     <span
                       data-match-status={isFinished ? 'finished' : 'scheduled'}
-                      className={`shrink-0 text-[10px] font-semibold ${isFinished ? 'text-brand-blue' : 'text-neutral-400'}`}
+                      className={`dl-ui-status shrink-0 ${isFinished ? 'dl-ui-status--finished' : 'dl-ui-status--scheduled'}`}
                     >
                       {isFinished ? '完賽' : '未開賽'}
                     </span>
@@ -310,7 +310,7 @@ const FullSchedule: React.FC<FullScheduleProps> = ({
                       {hasScore ? (
                         <AnimatedScore identity={match.id} value={`${match.homeScore} - ${match.awayScore}`} className="font-display text-[19px] font-black leading-none tracking-tight text-brand-black tabular-nums" />
                       ) : (
-                        <span className="font-display text-[10px] font-medium uppercase tracking-[0.16em] text-neutral-300">
+                        <span className="font-display text-[10px] font-medium uppercase tracking-[0.16em] text-neutral-500">
                           VS
                         </span>
                       )}
@@ -352,12 +352,12 @@ const FullSchedule: React.FC<FullScheduleProps> = ({
                 >
                   <div className="absolute bottom-0 left-0 top-0 w-1 -translate-x-full bg-brand-blue transition-transform duration-300 md:group-hover:translate-x-0" />
 
-                  <div className="flex w-full flex-col items-center transition-transform duration-300 md:flex-row md:group-hover:translate-x-1">
+                  <div className="flex w-full flex-col items-center md:flex-row">
                     <div className="mb-3 flex w-full shrink-0 items-center justify-between px-2 md:mb-0 md:w-32 md:flex-col md:items-start md:px-4">
                       <span className="font-display text-sm font-bold text-neutral-400 transition-colors group-hover:text-brand-black">
                         {timeStr}
                       </span>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-600">
                         {match.league} 第{match.round}輪
                       </span>
                     </div>

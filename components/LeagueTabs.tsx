@@ -108,7 +108,7 @@ function LeagueTabs<T extends string>({
             id={menuId}
             role="menu"
             aria-label="聯賽選項"
-            className="dleague-motion-menu-enter absolute left-0 top-full z-40 mt-0 w-full rounded-[18px] border border-neutral-200 bg-white p-1 shadow-[0_8px_22px_rgba(0,0,0,0.10)] md:mt-1 md:rounded-lg md:shadow-md"
+            className="dleague-motion-menu-enter absolute left-0 top-full z-40 mt-0 w-full rounded-[18px] border border-neutral-200 bg-white p-1 dl-ui-overlay md:mt-1 md:rounded-lg"
           >
             {options.map((option, index) => {
               const isActive = active === option;

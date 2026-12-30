@@ -34,15 +34,15 @@ function Tabs<T extends string>({
           onClick={() => onChange(option)}
           className={`dleague-motion-control shrink-0 whitespace-nowrap transition-[color,background-color,border-color,box-shadow,transform] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 motion-reduce:transform-none focus-visible:ring-brand-blue focus-visible:ring-offset-2 ${
             compact
-              ? `rounded-full px-4 py-1.5 text-xs font-bold ${
+              ? `min-h-11 rounded-full px-4 py-1.5 text-xs font-bold ${
                   active === option
                     ? 'bg-white text-brand-black shadow-sm'
-                    : 'text-neutral-400 hover:text-neutral-600'
+                    : 'text-neutral-600 hover:text-brand-black'
                 }`
               : `min-h-11 border-b-2 px-1 py-2 text-xs font-bold md:text-sm ${
                   active === option
                     ? 'border-brand-blue text-brand-black'
-                    : 'border-transparent font-medium text-neutral-400 hover:text-neutral-600'
+                    : 'border-transparent font-medium text-neutral-600 hover:text-brand-black'
                 }`
           }`}
         >

@@ -142,7 +142,7 @@ const SeasonSelector: React.FC<SeasonSelectorProps> = ({ compact = false }) => {
           id={listboxId}
           role="listbox"
           aria-label="選擇賽季"
-          className="absolute right-0 z-[1200] mt-2 w-full overflow-hidden rounded-xl border border-neutral-200 bg-white p-1.5 shadow-xl ring-1 ring-black/5"
+          className="absolute right-0 z-[1200] mt-2 w-full overflow-hidden rounded-xl border border-neutral-200 bg-white p-1.5 dl-ui-overlay"
         >
           <div className="space-y-1">
             {sortedSeasons.map((season, index) => {

@@ -523,22 +523,22 @@ const SchedulePage: React.FC = () => {
           ref={mobileFilterTriggerRef}
           type="button"
           onClick={openMobileFilters}
-          className="mb-5 flex min-h-12 w-full items-center justify-between gap-3 py-1 text-left md:hidden"
+          className="mb-5 flex min-h-12 w-full items-center justify-between gap-2 py-1 text-left focus-visible:outline-2 focus-visible:outline-brand-blue md:hidden"
           aria-label={`開啟賽程篩選，目前顯示 ${activeSeason.shortName} ${leagueSummary}，共 ${filteredMatches.length} 場`}
         >
-          <span className="min-w-0 truncate font-display text-[13px] font-black tracking-wide text-brand-black">
+          <span className="min-w-0 font-display text-[13px] font-black tracking-wide text-brand-black">
             {activeSeason.shortName} · {leagueSummary}
-            <span className="ml-2 font-sans text-[10px] font-bold tracking-normal text-neutral-400">
+            <span className="ml-2 font-sans text-[11px] font-semibold tracking-normal text-neutral-600">
               {filteredMatches.length} 場
             </span>
           </span>
-          <span className={`flex min-h-11 shrink-0 items-center text-[12px] font-black ${
+          <span className={`flex min-h-11 shrink-0 items-center rounded-lg border border-neutral-200 bg-white px-3 text-[12px] font-bold ${
             activeMobileFilterCount > 0 ? 'text-brand-blue' : 'text-brand-black'
           }`}>
             <Filter className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
             篩選
             {activeMobileFilterCount > 0 && (
-              <span className="ml-1 text-[10px]">{activeMobileFilterCount}</span>
+              <span className="ml-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-blue/10 px-1 text-[11px] font-black tabular-nums">{activeMobileFilterCount}</span>
             )}
             <ChevronRight className="ml-1 h-3.5 w-3.5" aria-hidden="true" />
           </span>
@@ -559,7 +559,7 @@ const SchedulePage: React.FC = () => {
             onClick={toggleDesktopFilters}
             aria-expanded={desktopFiltersOpen}
             aria-controls="desktop-schedule-filters"
-            className={`-mr-2 inline-flex min-h-11 shrink-0 items-center px-2 text-sm font-black transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2 ${
+            className={`inline-flex min-h-11 shrink-0 items-center rounded-lg border border-neutral-200 bg-white px-3 text-sm font-bold transition-colors hover:border-brand-blue/40 hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2 ${
               desktopFiltersOpen || desktopActiveFilterCount > 0
                 ? 'text-brand-blue'
                 : 'text-brand-black hover:text-brand-blue'
@@ -568,7 +568,7 @@ const SchedulePage: React.FC = () => {
             <Filter className="mr-2 h-4 w-4" aria-hidden="true" />
             篩選
             {desktopActiveFilterCount > 0 && (
-              <span className="ml-1.5 text-xs font-black">{desktopActiveFilterCount}</span>
+              <span className="ml-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-blue/10 px-1 text-[11px] font-black tabular-nums">{desktopActiveFilterCount}</span>
             )}
             <ChevronRight
               className={`ml-2 h-4 w-4 transition-transform ${desktopFiltersOpen ? 'rotate-180' : 'rotate-0'}`}
@@ -675,7 +675,7 @@ const SchedulePage: React.FC = () => {
                           setDesktopFilterView('ROOT');
                         }}
                         className={`flex min-h-[56px] w-full items-center justify-between border-b border-neutral-100 text-left text-sm font-bold last:border-b-0 ${
-                          selected ? 'text-brand-blue' : 'text-brand-black hover:text-brand-blue'
+                          selected ? 'bg-brand-blue/5 text-brand-blue' : 'text-brand-black hover:bg-neutral-50 hover:text-brand-blue'
                         }`}
                       >
                         <span>{option.label}</span>
@@ -725,13 +725,13 @@ const SchedulePage: React.FC = () => {
                       key={field.label}
                       type="button"
                       onClick={() => setDesktopFilterView(field.view)}
-                      className="flex min-h-[64px] w-full items-center border-b border-neutral-100 text-left last:border-b-0"
+                      className="flex min-h-[64px] w-full items-center border-b border-neutral-100 px-2 text-left transition-colors hover:bg-neutral-50 last:border-b-0 focus-visible:outline-2 focus-visible:outline-brand-blue"
                     >
                       <span className="w-24 shrink-0 text-xs font-black text-neutral-500">{field.label}</span>
                       <span className="min-w-0 flex-1 truncate text-right text-sm font-bold text-brand-black">
                         {field.value}
                       </span>
-                      <ChevronRight className="ml-2 h-4 w-4 shrink-0 text-neutral-300" aria-hidden="true" />
+                      <ChevronRight className="ml-2 h-4 w-4 shrink-0 text-neutral-500" aria-hidden="true" />
                     </button>
                   ))}
                 </div>
@@ -869,13 +869,13 @@ const SchedulePage: React.FC = () => {
                       key={field.label}
                       type="button"
                       onClick={() => setMobileFilterView(field.view)}
-                      className="flex min-h-[58px] w-full items-center border-b border-neutral-100 text-left last:border-b-0"
+                      className="flex min-h-[58px] w-full items-center border-b border-neutral-100 px-2 text-left transition-colors active:bg-neutral-50 last:border-b-0 focus-visible:outline-2 focus-visible:outline-brand-blue"
                     >
                       <span className="w-20 shrink-0 text-xs font-black text-neutral-500">{field.label}</span>
                       <span className="min-w-0 flex-1 truncate text-right text-sm font-bold text-brand-black">
                         {field.value}
                       </span>
-                      <ChevronRight className="ml-2 h-4 w-4 shrink-0 text-neutral-300" aria-hidden="true" />
+                      <ChevronRight className="ml-2 h-4 w-4 shrink-0 text-neutral-500" aria-hidden="true" />
                     </button>
                   ))}
                 </div>

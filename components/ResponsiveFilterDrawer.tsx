@@ -96,8 +96,8 @@ const FilterPanelContent: React.FC<FilterPanelContentProps> = ({
                   activeField.onChange(option.value);
                   setActiveFieldId(null);
                 }}
-                className={`flex min-h-[56px] w-full items-center justify-between border-b border-neutral-100 text-left text-sm font-bold last:border-b-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-inset ${
-                  selected ? 'text-brand-blue' : 'text-brand-black hover:text-brand-blue'
+                className={`flex min-h-[56px] w-full items-center justify-between border-b border-neutral-100 px-2 text-left transition-colors text-sm font-bold last:border-b-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-inset ${
+                  selected ? 'bg-brand-blue/5 text-brand-blue' : 'text-brand-black hover:bg-neutral-50 hover:text-brand-blue'
                 }`}
               >
                 <span>{optionLabel}</span>
@@ -124,7 +124,7 @@ const FilterPanelContent: React.FC<FilterPanelContentProps> = ({
         <div className="flex items-start justify-between">
           <div>
             <h2 className={`font-display font-black text-brand-black ${mobile ? 'text-xl' : 'text-2xl'}`}>{title}</h2>
-            <p className="mt-1 text-xs font-medium text-neutral-400">{subtitle}</p>
+            <p className="mt-1 text-xs font-medium text-neutral-600">{subtitle}</p>
           </div>
           <button
             type="button"
@@ -144,13 +144,13 @@ const FilterPanelContent: React.FC<FilterPanelContentProps> = ({
             key={field.id}
             type="button"
             onClick={() => setActiveFieldId(field.id)}
-            className="flex min-h-[64px] w-full items-center border-b border-neutral-100 text-left last:border-b-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-inset"
+            className="flex min-h-[64px] w-full items-center border-b border-neutral-100 px-2 text-left transition-colors hover:bg-neutral-50 last:border-b-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-inset"
           >
             <span className="w-24 shrink-0 text-xs font-black text-neutral-500">{field.label}</span>
             <span className="min-w-0 flex-1 truncate text-right text-sm font-bold text-brand-black">
               {mobile ? field.displayValue : formatDesktopLeagueText(field.displayValue)}
             </span>
-            <ChevronRight className="ml-2 h-4 w-4 shrink-0 text-neutral-300" aria-hidden="true" />
+            <ChevronRight className="ml-2 h-4 w-4 shrink-0 text-neutral-500" aria-hidden="true" />
           </button>
         ))}
       </div>
@@ -160,7 +160,7 @@ const FilterPanelContent: React.FC<FilterPanelContentProps> = ({
           type="button"
           onClick={onClear}
           disabled={clearDisabled}
-          className="inline-flex min-h-12 items-center justify-center px-2 text-sm font-black text-neutral-500 transition-colors hover:text-brand-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue disabled:opacity-30 disabled:hover:text-neutral-500"
+          className="inline-flex min-h-12 items-center justify-center rounded-lg border border-neutral-200 px-4 text-sm font-bold text-neutral-600 transition-colors hover:bg-neutral-50 hover:text-brand-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue disabled:opacity-30 disabled:hover:text-neutral-500"
         >
           <RotateCcw className="mr-2 h-4 w-4" aria-hidden="true" /> 清除
         </button>

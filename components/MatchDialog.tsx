@@ -441,7 +441,7 @@ const MatchDialog: React.FC<MatchDialogProps> = ({
               onClick={handleCopyInfo}
               data-analytics-event="match_info_copy"
               data-analytics-label={match.id}
-              className="inline-flex min-h-11 items-center justify-center rounded-full border border-neutral-200 bg-white px-4 text-[13px] font-bold text-neutral-600 transition-colors hover:border-neutral-300 hover:bg-neutral-50 hover:text-brand-black active:bg-neutral-100 sm:min-h-9 sm:px-5 sm:text-xs"
+              className="inline-flex min-h-11 items-center justify-center rounded-full border border-neutral-200 bg-white px-4 text-[13px] font-bold text-neutral-600 transition-colors hover:border-neutral-300 hover:bg-neutral-50 hover:text-brand-black active:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue sm:min-h-9 sm:px-5 sm:text-xs"
             >
               <ActionFeedbackLabel status={copyStatus} icon={<Copy className="h-3.5 w-3.5" />}
                 idleText="複製比賽資訊" copiedText="已複製" failedText="複製失敗" />
@@ -451,7 +451,7 @@ const MatchDialog: React.FC<MatchDialogProps> = ({
               onClick={handleShare}
               data-analytics-event="match_share"
               data-analytics-label={match.id}
-              className="inline-flex min-h-11 items-center justify-center rounded-full border border-brand-blue/20 bg-brand-blue/[0.06] px-4 text-[13px] font-bold text-brand-blue transition-colors hover:border-brand-blue/30 hover:bg-brand-blue/[0.1] active:bg-brand-blue/[0.14] sm:min-h-9 sm:px-5 sm:text-xs"
+              className="inline-flex min-h-11 items-center justify-center rounded-full border border-brand-blue/20 bg-brand-blue/[0.06] px-4 text-[13px] font-bold text-brand-blue transition-colors hover:border-brand-blue/30 hover:bg-brand-blue/[0.1] active:bg-brand-blue/[0.14] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue sm:min-h-9 sm:px-5 sm:text-xs"
             >
               <ActionFeedbackLabel status={shareStatus} icon={<Share2 className="h-3.5 w-3.5" />}
                 idleText="分享比賽" copiedText="連結已複製" sharedText="已分享" failedText="無法分享" />

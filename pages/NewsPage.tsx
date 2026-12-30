@@ -177,7 +177,7 @@ const NewsPage: React.FC = () => {
           <h1 className="mb-4 font-display text-[32px] font-black uppercase leading-none tracking-tight text-brand-black [-webkit-text-stroke:.25px_currentColor] md:mb-5 md:text-6xl md:font-extrabold md:[-webkit-text-stroke:0px]">
             最新 <span className="text-brand-blue">消息</span>
           </h1>
-          <p className="text-sm font-medium uppercase tracking-[0.18em] text-neutral-400 md:text-base">
+          <p className="text-sm font-medium uppercase tracking-[0.18em] text-neutral-600 md:text-base">
             D LEAGUE 賽事戰報與官方公告
           </p>
         </div>
@@ -188,10 +188,11 @@ const NewsPage: React.FC = () => {
               key={filter.key}
               type="button"
               onClick={() => updateFilter(filter.key)}
-              className={`relative min-h-11 border-b-2 pb-3 text-sm font-bold uppercase tracking-widest transition-colors duration-300 ${
+              aria-pressed={activeFilter === filter.key}
+              className={`relative min-h-11 border-b-2 pb-3 text-sm font-bold uppercase tracking-widest transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue ${
                 activeFilter === filter.key
                   ? 'border-brand-blue text-brand-black'
-                  : 'border-transparent text-neutral-400 hover:text-neutral-600'
+                  : 'border-transparent text-neutral-600 hover:text-brand-black'
               }`}
             >
               {filter.label}
@@ -212,7 +213,7 @@ const NewsPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={loadMoreNews}
-                  className="inline-flex min-h-12 items-center justify-center border border-neutral-300 bg-white px-7 text-sm font-black tracking-wide text-brand-black transition-colors hover:border-brand-blue hover:text-brand-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
+                  className="inline-flex min-h-12 items-center justify-center rounded-lg border border-neutral-300 bg-white px-7 text-sm font-black tracking-wide text-brand-black transition-colors hover:border-brand-blue hover:text-brand-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
                 >
                   載入更多消息
                   <ChevronDown className="ml-2 h-4 w-4" aria-hidden="true" />

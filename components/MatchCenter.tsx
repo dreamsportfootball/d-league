@@ -95,18 +95,18 @@ const MatchCard: React.FC<MatchCardProps> = ({ match, teamMap, onOpenMatch, masc
       data-analytics-event="match_open"
       data-analytics-label={match.id}
       data-dl-season-score-card=""
-      className="dleague-motion-match-card group relative mr-3 flex w-[85vw] shrink-0 snap-center cursor-pointer select-none flex-col overflow-hidden rounded-lg border border-neutral-200 bg-white text-left shadow-sm transition-[border-color,box-shadow,background-color] duration-200 last:mr-0 hover:border-neutral-300 hover:shadow-md active:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2 md:mr-4 md:w-80"
+      className="dleague-motion-match-card group relative mr-3 flex w-[85vw] shrink-0 snap-center cursor-pointer select-none flex-col overflow-hidden rounded-lg border border-neutral-200 bg-white text-left shadow-sm transition-[border-color,box-shadow,background-color] duration-200 last:mr-0 hover:border-brand-blue/30 hover:shadow-md active:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2 md:mr-4 md:w-80"
     >
       <div className="flex w-full min-w-0 shrink-0 items-center justify-between border-b border-neutral-100 bg-neutral-50 px-4 py-2">
         <div className="flex min-w-0 items-center">
           <span data-dl-season-score-meta="" className="whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-neutral-500 md:font-bold">
             {match.league} · 第{match.round}輪
           </span>
-          <span data-dl-season-score-meta="" className="ml-2 truncate border-l border-neutral-200 pl-2 text-xs font-medium text-neutral-600 md:text-neutral-400">
+          <span data-dl-season-score-meta="" className="ml-2 truncate border-l border-neutral-200 pl-2 text-xs font-medium text-neutral-600">
             {dateString}
           </span>
         </div>
-        <span data-dl-season-score-meta="" className="ml-2 shrink-0 text-xs font-extrabold text-neutral-600 md:font-bold md:text-neutral-400">
+        <span data-dl-season-score-meta="" className={`dl-ui-status ml-2 shrink-0 ${isFinished ? "dl-ui-status--finished" : "dl-ui-status--scheduled"}`}>
           {isFinished ? '完賽' : timeString}
         </span>
       </div>
@@ -134,7 +134,7 @@ const MatchCard: React.FC<MatchCardProps> = ({ match, teamMap, onOpenMatch, masc
                   identity={`${match.id}:${team.id}`}
                   value={isFinished ? score ?? '-' : '-'}
                   className={`font-display text-xl font-bold tabular-nums md:text-2xl ${
-                    isFinished ? 'text-brand-black' : 'text-neutral-300'
+                    isFinished ? 'text-brand-black' : 'text-neutral-500'
                   }`}
                 />
               </div>
@@ -143,7 +143,7 @@ const MatchCard: React.FC<MatchCardProps> = ({ match, teamMap, onOpenMatch, masc
         </div>
         <div className="mt-5 flex shrink-0 items-center justify-between border-t border-neutral-100 pt-3 text-xs">
           {!isFinished ? (
-            <div data-dl-season-score-text="" className="flex min-w-0 items-center truncate font-medium text-neutral-600 md:text-neutral-400">
+            <div data-dl-season-score-text="" className="flex min-w-0 items-center truncate font-medium text-neutral-600">
               <MapPin className="mr-1 h-3 w-3 shrink-0" aria-hidden="true" />
               <span className="truncate">{match.venue}</span>
             </div>

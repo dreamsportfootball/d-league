@@ -140,7 +140,7 @@ const ZenAlbum: React.FC<{ group: GalleryGroup; onOpen: () => void }> = ({ group
 
 const PhotoUsageNotice: React.FC = () => (
   <details className="group mt-3 border-t border-neutral-200">
-    <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 py-3 marker:hidden [&::-webkit-details-marker]:hidden">
+    <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 py-3 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue marker:hidden [&::-webkit-details-marker]:hidden">
       <span className="text-[11px] font-medium leading-5 text-neutral-500 md:text-xs">
         相簿照片建議儘早下載保存
       </span>
@@ -350,13 +350,13 @@ const MediaPage: React.FC = () => {
           </div>
 
           <div className="flex flex-col items-center">
-            <p className="mb-3 text-xs font-bold uppercase tracking-widest text-neutral-400">追蹤我們</p>
+            <p className="mb-3 text-xs font-bold uppercase tracking-widest text-neutral-600">追蹤我們</p>
             <div className="flex space-x-6">
               <a
                 href={D_LEAGUE_YOUTUBE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex min-h-11 items-center rounded-sm text-xs font-bold uppercase tracking-widest text-neutral-400 transition-colors hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
+                className="group flex min-h-11 items-center rounded-sm text-xs font-bold uppercase tracking-widest text-neutral-600 transition-colors hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
               >
                 <Youtube className="mr-2 h-4 w-4" aria-hidden="true" />
                 <span className="translate-y-[1px] border-b border-transparent transition-colors group-hover:border-red-600">YouTube</span>
@@ -366,7 +366,7 @@ const MediaPage: React.FC = () => {
                 href="https://www.instagram.com/d.league_tw/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex min-h-11 items-center rounded-sm text-xs font-bold uppercase tracking-widest text-neutral-400 transition-colors hover:text-pink-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
+                className="group flex min-h-11 items-center rounded-sm text-xs font-bold uppercase tracking-widest text-neutral-600 transition-colors hover:text-pink-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
               >
                 <Instagram className="mr-2 h-4 w-4" aria-hidden="true" />
                 <span className="translate-y-[1px] border-b border-transparent transition-colors group-hover:border-pink-600">Instagram</span>

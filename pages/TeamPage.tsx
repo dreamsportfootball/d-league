@@ -555,7 +555,7 @@ const TeamPage: React.FC = () => {
               ['場次', seasonHasStarted && standing ? formatStatValue(standing.played) : '-'],
               ['進球', seasonHasStarted && standing ? formatStatValue(standing.gf) : '-'],
               ['積分', seasonHasStarted && standing ? formatStatValue(standing.points) : '-'],
-            ].map(([label, value]) => <div key={label} className="px-2 text-center sm:px-6"><dt className="text-[10px] font-semibold tracking-wider text-neutral-500">{label}</dt><dd className="mt-1 font-display text-2xl font-black tabular-nums text-brand-black sm:text-3xl">{value}</dd></div>)}
+            ].map(([label, value]) => <div key={label} className="px-2 text-center sm:px-6"><dt className="text-[11px] font-semibold tracking-wide text-neutral-600 sm:text-xs">{label}</dt><dd className="mt-1 font-display text-2xl font-black tabular-nums text-brand-black sm:text-3xl">{value}</dd></div>)}
           </dl>
         </div>
       </section>

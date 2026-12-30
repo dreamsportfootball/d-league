@@ -11,8 +11,9 @@ import AutoFitText from './AutoFitText';
 import { useRankingMotion } from '../hooks/useRankingMotion';
 
 const FormBadge: React.FC<{ result: 'W' | 'D' | 'L' }> = ({ result }) => {
-  const colorClass = result === 'W' ? 'bg-green-500' : result === 'D' ? 'bg-neutral-400' : 'bg-red-500';
-  return <div className={`mx-0.5 h-2 w-2 rounded-full ${colorClass}`} title={result} />;
+  const label = result === 'W' ? '勝' : result === 'D' ? '和' : '敗';
+  const colorClass = result === 'W' ? 'bg-green-100 text-green-800' : result === 'D' ? 'bg-neutral-100 text-neutral-700' : 'bg-red-100 text-red-800';
+  return <span className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] text-[10px] font-bold leading-none ${colorClass}`} title={label}>{label}</span>;
 };
 
 interface StandingsProps { league: LeagueId; variant?: 'widget' | 'page'; seasonId?: SeasonId; }
@@ -122,7 +123,7 @@ const Standings: React.FC<StandingsProps> = ({ league, variant = 'page', seasonI
                 <TieLabel row={row} compact />
               </Link>
               <span className="text-center tabular-nums">{row.played}</span>
-              <span className="text-center font-semibold tabular-nums">{row.points}</span>
+              <span className="text-center font-bold tabular-nums text-brand-blue">{row.points}</span>
             </div>
           );
         })}
@@ -182,7 +183,7 @@ const Standings: React.FC<StandingsProps> = ({ league, variant = 'page', seasonI
                   </td>
                   <td className="px-1 py-3 text-center text-xs tabular-nums">{row.played}</td>
                   <td className="px-1 py-3 text-center text-xs tabular-nums">{row.gd > 0 ? `+${row.gd}` : row.gd}</td>
-                  <td className="px-1 py-3 text-center text-xs font-semibold tabular-nums text-brand-blue">{row.points}</td>
+                  <td className="px-1 py-3 text-center text-xs font-bold tabular-nums text-brand-blue">{row.points}</td>
                 </tr>
               );
             })}</tbody>
@@ -191,11 +192,14 @@ const Standings: React.FC<StandingsProps> = ({ league, variant = 'page', seasonI
       )}
 
       {mobileExpanded && (
-        <div className="overflow-x-auto md:hidden">
-          <table className="w-full min-w-[740px] border-collapse">
+        <div className="md:hidden">
+          <p className="mb-2 text-[11px] font-medium text-neutral-600">左右滑動查看完整數據</p>
+          <div className="dl-ui-standings-scroll overflow-x-auto rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue" role="region" aria-label="完整積分榜，可左右滑動" tabIndex={0}>
+          <table aria-label="完整積分榜" className="dl-ui-fixed-standings w-[740px] table-fixed border-separate border-spacing-0">
+            <colgroup><col className="w-10" /><col className="w-[164px]" />{Array.from({length: 6}, (_, index) => <col key={index} className="w-14" />)}<col className="w-16" /><col className="w-16" /><col className="w-[72px]" /></colgroup>
             <thead className="border-b border-neutral-200 text-[11px] font-bold tracking-widest text-neutral-500">
               <tr>
-                <th className="w-8 px-1 py-3 text-left">名次</th><th className="w-[140px] py-3 pl-2 pr-2 text-left">球隊</th><th className="w-10 px-1 py-3 text-center">場次</th><th className="w-10 px-1 py-3 text-center">勝</th><th className="w-10 px-1 py-3 text-center">和</th><th className="w-10 px-1 py-3 text-center">敗</th><th className="w-10 px-1 py-3 text-center">進球</th><th className="w-10 px-1 py-3 text-center">失球</th><th className="w-12 px-1 py-3 text-center">淨勝</th><th className="w-12 px-1 py-3 text-center text-brand-blue">積分</th><th className="w-[50px] px-1 py-3 text-left">近況</th>
+                <th className="w-8 px-1 py-3 text-left">名次</th><th className="w-[140px] py-3 pl-2 pr-2 text-left">球隊</th><th className="w-10 px-1 py-3 text-center">場次</th><th className="w-10 px-1 py-3 text-center">勝</th><th className="w-10 px-1 py-3 text-center">和</th><th className="w-10 px-1 py-3 text-center">敗</th><th className="w-10 px-1 py-3 text-center">進球</th><th className="w-10 px-1 py-3 text-center">失球</th><th className="w-12 px-1 py-3 text-center">淨勝</th><th className="w-12 px-1 py-3 text-center text-brand-blue">積分</th><th className="w-[72px] px-1 py-3 text-left">近況</th>
               </tr>
             </thead>
             <tbody>{displayed.map((row, index) => {
@@ -230,12 +234,13 @@ const Standings: React.FC<StandingsProps> = ({ league, variant = 'page', seasonI
                   <td className="px-1 py-3 text-center text-xs tabular-nums">{row.gf}</td>
                   <td className="px-1 py-3 text-center text-xs tabular-nums">{row.ga}</td>
                   <td className="px-1 py-3 text-center text-xs tabular-nums">{row.gd > 0 ? `+${row.gd}` : row.gd}</td>
-                  <td className="px-1 py-3 text-center text-xs font-semibold tabular-nums">{row.points}</td>
-                  <td className="px-1 py-3 text-left"><div className="flex items-center">{row.form.slice(0, 3).map((result, index) => <FormBadge key={`${row.teamId}-${index}`} result={result} />)}</div></td>
+                  <td className="px-1 py-3 text-center text-xs font-bold tabular-nums text-brand-blue">{row.points}</td>
+                  <td className="px-1 py-3 text-left"><div className="flex items-center gap-0.5">{row.form.slice(0, 3).map((result, index) => <FormBadge key={`${row.teamId}-${index}`} result={result} />)}</div></td>
                 </tr>
               );
             })}</tbody>
           </table>
+          </div>
         </div>
       )}
 
@@ -243,7 +248,7 @@ const Standings: React.FC<StandingsProps> = ({ league, variant = 'page', seasonI
         <table className="w-full border-collapse">
           <thead className="border-b border-neutral-200 text-[11px] font-bold tracking-widest text-neutral-500">
             <tr>
-              <th className="w-10 px-1 py-3 text-left">名次</th><th className="w-[220px] px-4 py-3 text-left">球隊</th><th className="w-10 px-1 py-3 text-center">場次</th><th className="w-10 px-1 py-3 text-center">勝</th><th className="w-10 px-1 py-3 text-center">和</th><th className="w-10 px-1 py-3 text-center">敗</th><th className="w-10 px-1 py-3 text-center">進球</th><th className="w-10 px-1 py-3 text-center">失球</th><th className="w-12 px-1 py-3 text-center">淨勝</th><th className="w-12 px-1 py-3 text-center text-brand-blue">積分</th><th className="w-[50px] px-1 py-3 text-left">近況</th>
+              <th className="w-10 px-1 py-3 text-left">名次</th><th className="w-[220px] px-4 py-3 text-left">球隊</th><th className="w-10 px-1 py-3 text-center">場次</th><th className="w-10 px-1 py-3 text-center">勝</th><th className="w-10 px-1 py-3 text-center">和</th><th className="w-10 px-1 py-3 text-center">敗</th><th className="w-10 px-1 py-3 text-center">進球</th><th className="w-10 px-1 py-3 text-center">失球</th><th className="w-12 px-1 py-3 text-center">淨勝</th><th className="w-12 px-1 py-3 text-center text-brand-blue">積分</th><th className="w-[72px] px-1 py-3 text-left">近況</th>
             </tr>
           </thead>
           <tbody>{displayed.map((row, index) => {
@@ -278,8 +283,8 @@ const Standings: React.FC<StandingsProps> = ({ league, variant = 'page', seasonI
                 <td className="px-1 py-3 text-center text-sm tabular-nums">{row.gf}</td>
                 <td className="px-1 py-3 text-center text-sm tabular-nums">{row.ga}</td>
                 <td className="px-1 py-3 text-center text-sm tabular-nums">{row.gd > 0 ? `+${row.gd}` : row.gd}</td>
-                <td className="px-1 py-3 text-center text-sm font-semibold tabular-nums">{row.points}</td>
-                <td className="px-1 py-3 text-left"><div className="flex items-center">{row.form.slice(0, 3).map((result, index) => <FormBadge key={`${row.teamId}-${index}`} result={result} />)}</div></td>
+                <td className="px-1 py-3 text-center text-sm font-bold tabular-nums text-brand-blue">{row.points}</td>
+                <td className="px-1 py-3 text-left"><div className="flex items-center gap-0.5">{row.form.slice(0, 3).map((result, index) => <FormBadge key={`${row.teamId}-${index}`} result={result} />)}</div></td>
               </tr>
             );
           })}</tbody>

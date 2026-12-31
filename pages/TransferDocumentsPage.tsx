@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { FileText, ExternalLink, ChevronDown, Download, MessageCircle, UserPlus, UserMinus, ArrowLeftRight, Copy, Check } from 'lucide-react';
 import { getSeasonConfig } from '../config/seasons';
+import { D_LEAGUE_EMAIL, D_LEAGUE_EMAIL_URL } from '../config/siteConfig';
 
 const files: {title: string; format: string; description: string; url: string | null}[] = [
   {title:'季中新增球員資料',format:'Excel',description:'新增尚未登錄於其他 D LEAGUE 球隊的球員。',url:`${import.meta.env.BASE_URL}documents/new-player-registration.xlsx`},
@@ -154,6 +155,7 @@ const TransferDocumentsPage: React.FC = () => {
               );
             })}
           </div>
+          <p className="mt-3 text-sm leading-relaxed text-neutral-600">需繳交文件者，不必繳交紙本。填妥或簽署完成的文件可使用電子檔（如 PDF、掃描檔），透過 LINE 私訊主辦單位，或寄至 Email：<a href={D_LEAGUE_EMAIL_URL} className="break-all font-semibold text-brand-blue underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">{D_LEAGUE_EMAIL}</a>。</p>
           <p className="mt-3 text-xs leading-relaxed text-neutral-500 md:text-sm">由領隊私下提交資料給主辦單位，勿公開傳送球員個人資料。</p>
         </section>
 
